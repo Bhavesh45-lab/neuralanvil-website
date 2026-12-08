@@ -1093,3 +1093,57 @@ a.col:hover .arrow { color: var(--arc); }
   .menu-open .nav-links .menu a { font-size: 1.05rem; border-radius: 0; border-bottom: 0; }
   .menu-open .nav-links .menu a span { font-size: .85rem; }
 }
+
+/* ==========================================================
+   Capability visuals, Lab teaser, stack marquee (Dec 2026)
+   ========================================================== */
+.viz { display: block; width: 100%; height: 120px; margin: 0 0 1.4rem; }
+.viz-sm { height: 78px; margin-bottom: 1.1rem; }
+.col .viz { opacity: .92; transition: opacity .3s; }
+a.col:hover .viz { opacity: 1; }
+.inst-emblem .viz-lg { width: min(100%, 460px); height: 320px; margin: 0 auto; }
+
+/* Built-with marquee */
+.stackband { background: #05070c; border-top: 1px solid rgba(130,180,245,.12); border-bottom: 1px solid rgba(130,180,245,.12); position: relative; z-index: 2; }
+.stackband-in { display: flex; align-items: center; gap: 2rem; padding: 1.15rem 0; }
+.stackband-k { flex: none; font-family: var(--f-display); font-size: .72rem; letter-spacing: .32em; text-transform: uppercase; color: var(--gold, #d4af6a); }
+.marquee { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; gap: 2.6rem; width: max-content; animation: marquee 60s linear infinite; }
+.marquee-track span { font-family: var(--f-display); font-size: .95rem; color: #8592a6; white-space: nowrap; transition: color .2s; }
+.marquee-track span:hover { color: #f4f7fb; }
+.stackband:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* Lab teaser */
+.lab-teaser { background: radial-gradient(ellipse 70% 60% at 85% 0%, rgba(10,100,230,.22), transparent 60%), #050a16; }
+.demo-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.demo-card {
+  display: flex; flex-direction: column; padding: 1.3rem 1.3rem 1.2rem; border-radius: 16px; position: relative; overflow: hidden;
+  border: 1px solid rgba(130,180,245,.16); background: linear-gradient(180deg, rgba(15,29,54,.65), rgba(6,12,24,.6));
+  transition: transform .35s var(--ease), border-color .3s, box-shadow .35s;
+}
+.demo-card:hover { transform: translateY(-4px); border-color: rgba(31,168,255,.6); box-shadow: 0 30px 60px -30px rgba(10,120,255,.6); }
+.demo-card .viz { height: 132px; margin: -.2rem 0 1.1rem; border-radius: 10px; background: rgba(0,0,0,.25); }
+.demo-card .num { font-family: var(--f-display); font-size: .72rem; letter-spacing: .16em; color: var(--arc); text-transform: uppercase; }
+.demo-card h3 { font-size: 1.2rem; font-weight: 600; margin: .5rem 0 .45rem; letter-spacing: -.015em; }
+.demo-card p { color: var(--mute); font-size: var(--t-sm); margin: 0 0 1rem; }
+.demo-card .go { margin-top: auto; font-family: var(--f-display); font-size: var(--t-sm); color: var(--gold, #d4af6a); }
+.demo-card .go span { display: inline-block; transition: transform .3s var(--ease); }
+.demo-card:hover .go span { transform: translateX(4px); }
+
+/* Links into the Lab */
+.try, .try-live { display: inline-flex; gap: .4rem; align-items: center; font-family: var(--f-display); font-size: var(--t-sm); font-weight: 500; color: var(--arc-deep, #0a5bd8); margin-top: .9rem; }
+.tone-dark .try, .tone-dark .try-live { color: var(--arc); }
+.try span, .try-live span { transition: transform .3s var(--ease); }
+.try:hover span, .try-live:hover span { transform: translateX(4px); }
+.try-live { margin-top: 1.2rem; font-size: var(--t-md); }
+
+@media (max-width: 1060px) { .demo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .demo-cards { grid-template-columns: 1fr; }
+  .stackband-in { flex-direction: column; align-items: flex-start; gap: .7rem; }
+  .marquee { width: 100%; }
+  .viz { height: 104px; }
+  .inst-emblem .viz-lg { height: 240px; }
+}
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; gap: .6rem 1.4rem; } .marquee-track span[aria-hidden] { display: none; } }

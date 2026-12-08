@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Playground: build an AI agent, see every step | Neural Anvil</title>
+  <meta name="description" content="Drag agents and tools onto a canvas, wire them together, run an instruction and watch tokens, embeddings, tool routing, vector search, prompt augmentation and the answer, step by step.">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://neuralanvilai.com/lab/playground/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Neural Anvil">
+  <meta property="og:title" content="Agent Playground | Neural Anvil">
+  <meta property="og:description" content="Wire agents to tools, run an instruction and see how agentic AI really works, from tokens to vectors to the final answer.">
+  <meta property="og:url" content="https://neuralanvilai.com/lab/playground/">
+  <meta property="og:image" content="https://neuralanvilai.com/assets/img/brand/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="stylesheet" href="../../assets/css/lab.css">
+  <link rel="stylesheet" href="../../assets/css/playground.css">
+  <script src="../../assets/js/main.js" defer></script>
+  <script src="../../assets/js/motion.js" defer></script>
+  <script src="../../assets/js/analytics.js" defer></script>
+  <script src="../../assets/js/lab/lab.js" defer></script>
+  <script src="../../assets/js/lab/pg-engine.js" defer></script>
+  <script src="../../assets/js/lab/pg-ui.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../../" aria-label="Neural Anvil home">
+        <img class="brand-mark" src="../../assets/img/brand/mark.png" alt="" width="40" height="36">
+        <img class="brand-word" src="../../assets/img/brand/wordmark.png" alt="Neural Anvil" width="190" height="16">
+      </a>
+      <ul class="nav-links"><li><a href="../../about/">About</a></li><li><a href="../../institute/">Institute</a></li><li><a href="../../lab/">Lab</a></li><li class="has-menu"><a href="../../education/" aria-haspopup="true" aria-expanded="false">Education <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="menu"><a href="../../education/videos/"><b>Videos</b><span>Watch our YouTube lessons right here</span></a><a href="../../learn/"><b>Courses</b><span>Structured tracks from first principles</span></a><a href="../../blog/"><b>Blog</b><span>Deep dives on RAG, agents and LLMs</span></a><a href="../../insights/"><b>Insights</b><span>Explainers and the AI glossary</span></a></div></li></ul>
+      <div class="nav-cta">
+        <a class="btn btn-line btn-sm" href="../../contact/">Contact <span aria-hidden="true">→</span></a>
+        <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="pg">
+    <section class="page-hero pg-hero">
+      <div class="glow"></div>
+      <div class="wrap">
+        <a class="pg-crumb" href="../">← The Lab</a>
+        <span class="eyebrow">Experiment · Agent Playground</span>
+        <h1>Build an AI agent. <span class="grad">Watch it think.</span></h1>
+        <p class="lede">Drag agents and tools onto the canvas, connect them, and give an instruction. Then follow every step: how your words become tokens and vectors, how the agent picks its tools, what the vector search finds, the exact prompt the model receives, and the answer.</p>
+        <div class="pg-truth">
+          <span><b>Real</b> tokenizer &amp; embeddings</span><span><b>Real</b> vector search</span><span><b>Real</b> tool routing &amp; tools</span><span><b>Simulated</b> final wording <a href="#how" class="pg-why">why?</a></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-bench" aria-label="Agent workbench">
+      <div class="wrap">
+        <div class="pg-toolbar">
+          <div class="pg-templates" role="group" aria-label="Templates">
+            <span class="pg-k">Start from</span>
+            <button class="chip" data-template="rag" aria-pressed="true">RAG assistant</button>
+            <button class="chip" data-template="analyst" aria-pressed="false">Analyst with tools</button>
+            <button class="chip" data-template="team" aria-pressed="false">Multi-agent team</button>
+            <button class="chip" data-template="blank" aria-pressed="false">Blank canvas</button>
+          </div>
+          <span class="status is-loading pg-model" data-model>Loading MiniLM…</span>
+        </div>
+
+        <div class="pg-grid">
+          <aside class="pg-palette" aria-label="Components">
+            <h2>Agents</h2>
+            <div data-palette="agent"></div>
+            <h2>Tools</h2>
+            <div data-palette="tool"></div>
+            <p class="pg-tip">Drag onto the canvas or click to add. Wire from <b>●</b> to a node.</p>
+          </aside>
+
+          <div class="pg-canvas" data-canvas tabindex="0" aria-label="Agent canvas. Select a node and press Delete to remove it.">
+            <svg class="pg-edges" data-edges aria-hidden="true">
+              <defs><marker id="pgArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
+            </svg>
+            <div class="pg-nodes" data-nodes></div>
+            <div class="pg-canvas-msg" data-canvas-msg aria-live="polite"></div>
+          </div>
+
+          <aside class="pg-inspector" data-inspector aria-label="Inspector" aria-live="polite"></aside>
+        </div>
+
+        <div class="pg-run">
+          <div class="pg-prompts" data-prompts role="group" aria-label="Example instructions"></div>
+          <form class="pg-runrow" data-run-form>
+            <label class="sr-only" for="pg-q">Instruction</label>
+            <input class="input" id="pg-q" autocomplete="off" placeholder="Give your agent an instruction…">
+            <button class="btn-run" type="submit" data-run>Run <span aria-hidden="true">▶</span></button>
+          </form>
+          <div class="pg-settings">
+            <label class="pg-select">System prompt
+              <select data-opt="preset">
+                <option value="concise">Concise</option>
+                <option value="detailed">Detailed analyst</option>
+                <option value="strict">Strictly grounded</option>
+                <option value="friendly">Friendly</option>
+              </select>
+            </label>
+            <label class="slider">Temperature <b data-out="temperature">0.7</b><input type="range" min="0" max="2" step="0.1" value="0.7" data-opt="temperature"></label>
+            <label class="slider">Top-k passages <b data-out="topk">3</b><input type="range" min="1" max="6" step="1" value="3" data-opt="topk"></label>
+            <label class="slider">Chunk size <b data-out="chunk">40 words</b><input type="range" min="15" max="90" step="5" value="40" data-opt="chunk"></label>
+            <button class="btn-soft" type="button" data-compare>Compare all system prompts</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-out">
+      <div class="wrap pg-out-grid">
+        <div>
+          <h2 class="pg-h">Answer</h2>
+          <div class="pg-answer" data-answer aria-live="polite"><p class="pg-empty">Run an instruction to see the answer here.</p></div>
+          <div class="pg-compare" data-compare-out hidden></div>
+        </div>
+        <div>
+          <h2 class="pg-h">Agent trace <span class="pg-sub" data-trace-meta></span></h2>
+          <div class="trace pg-trace" data-trace aria-live="polite"><div class="empty">Each step the agents take will appear here.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pg-hood" aria-labelledby="hood-title">
+      <div class="wrap">
+        <h2 class="pg-h" id="hood-title">Under the hood</h2>
+        <p class="pg-hood-lede">The same seven steps run inside most AI assistants. Click any step to inspect it.</p>
+        <ol class="pg-steps" data-steps>
+          <li><button data-stage="prompt"><i>1</i><b>Prompt</b><span>your words</span></button></li>
+          <li><button data-stage="tokens"><i>2</i><b>Tokens</b><span>text → pieces</span></button></li>
+          <li><button data-stage="embedding"><i>3</i><b>Embedding</b><span>pieces → vector</span></button></li>
+          <li><button data-stage="route"><i>4</i><b>Tool routing</b><span>agent decides</span></button></li>
+          <li><button data-stage="retrieval"><i>5</i><b>Vector search</b><span>find evidence</span></button></li>
+          <li><button data-stage="augment"><i>6</i><b>Augment</b><span>build the prompt</span></button></li>
+          <li><button data-stage="generate"><i>7</i><b>Generate</b><span>write the answer</span></button></li>
+        </ol>
+        <div class="pg-stage panel" data-stage-view><div class="panel-body"><p class="pg-empty">Run an instruction, then click a step.</p></div></div>
+      </div>
+    </section>
+
+    <section class="pg-kb" aria-labelledby="kb-title">
+      <div class="wrap pg-kb-grid">
+        <div>
+          <h2 class="pg-h" id="kb-title">Your knowledge base</h2>
+          <p class="pg-hood-lede">These documents are chunked and embedded into the vector store the 📚 Knowledge base tool searches. Add your own and ask about it.</p>
+          <ul class="pg-docs" data-docs></ul>
+        </div>
+        <form class="pg-adddoc panel" data-adddoc>
+          <div class="panel-body">
+            <label>Title<input class="input" name="title" required maxlength="60" placeholder="e.g. Office hours"></label>
+            <label>Text<textarea class="input" name="text" required rows="5" maxlength="1500" placeholder="e.g. The Pune office is open 9am to 6pm, Monday to Friday. Visitors must sign in at reception."></textarea></label>
+            <button class="btn-run" type="submit">Add &amp; embed</button>
+            <p class="hint">Stays in this browser tab only.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section tone-light pg-how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <h2 id="how-title">How this maps to real agent frameworks</h2>
+        <div class="pg-how-grid">
+          <div><h3>Agent</h3><p>A language model plus a system prompt plus a set of tools, running in a loop. In LangGraph it's a node; in CrewAI it's an agent with a role.</p></div>
+          <div><h3>Tools</h3><p>Functions with a name, a description and inputs. The model reads the descriptions to decide what to call. Here, routing scores come from embedding similarity to each tool's description.</p></div>
+          <div><h3>Orchestration</h3><p>A planner splits work and hands it to specialists; a reviewer checks it before it reaches you. Edges on the canvas are the hand-offs.</p></div>
+          <div><h3>Retrieval (RAG)</h3><p>Documents are chunked, embedded and stored in a vector database. The question is embedded the same way and the nearest chunks are pasted into the prompt.</p></div>
+          <div><h3>Guardrails</h3><p>Thresholds stop weak matches, strict prompts forbid guessing, and actions like sending email wait for human approval.</p></div>
+          <div><h3>Why the wording is simulated</h3><p>A real model call needs a server and API keys, which a static page can't hold safely. The final sentences are assembled only from retrieved evidence and tool results, so you can trace every word. Everything before that is the real thing.</p></div>
+        </div>
+        <div class="pg-how-cta"><a class="btn btn-white" href="../../contact/">Build a real one with us <span aria-hidden="true">→</span></a><a class="link-plain" href="../">Back to the Lab</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <a class="brand" href="../../"><img class="brand-mark" src="../../assets/img/brand/mark.png" alt="" width="40" height="36"><img class="brand-word" src="../../assets/img/brand/wordmark.png" alt="Neural Anvil" width="190" height="16"></a>
+        <nav class="foot-nav" aria-label="Footer">
+          <a href="../../about/">About</a>
+          <a href="../../institute/">Institute</a>
+          <a href="../../lab/">Lab</a>
+          <a href="../../education/videos/">Videos</a>
+          <a href="../../learn/">Courses</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../insights/">Insights</a>
+          <a href="../../contact/">Contact</a>
+        </nav>
+      </div>
+      <div class="foot-mid">
+        <div><span class="foot-k">Enquiries</span><a href="mailto:hello@neuralanvilai.com">hello@neuralanvilai.com</a></div>
+        <div><span class="foot-k">Careers</span><a href="mailto:careers@neuralanvilai.com">careers@neuralanvilai.com</a></div>
+        <div><span class="foot-k">Based in</span><span>India, working worldwide</span></div>
+        <div class="socials">
+          <a href="https://www.youtube.com/@NuralAnvil45" target="_blank" rel="noopener" aria-label="Neural Anvil on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9L15.5 12l-5.7 3.1Z"/></svg></a>
+          <a href="https://www.instagram.com/neuralanvil" target="_blank" rel="noopener" aria-label="Neural Anvil on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="https://www.linkedin.com/company/neuralanvil" target="_blank" rel="noopener" aria-label="Neural Anvil on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>© <span id="year">2026</span> Neural Anvil. Forging the future of intelligence.</span>
+        <span>Built in India for teams everywhere.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

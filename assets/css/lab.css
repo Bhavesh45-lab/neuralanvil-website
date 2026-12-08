@@ -254,3 +254,12 @@
   .scanline.run, .fc-chart .draw, .hit, .samples span, .trace .ev, .bbox, .check { animation: none !important; transition: none !important; }
   .fc-chart .draw { stroke-dashoffset: 0; }
 }
+
+/* Playground promo on the Lab page */
+.pg-promo { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1.5rem; align-items: center; margin-top: 2rem; max-width: 720px; padding: 1.1rem 1.3rem; border-radius: 16px;
+  border: 1px solid rgba(212, 175, 106, .5); background: linear-gradient(120deg, rgba(212, 175, 106, .12), rgba(31, 168, 255, .08)); transition: transform .3s var(--ease), border-color .3s; }
+.pg-promo:hover { transform: translateY(-3px); border-color: var(--gold, #d4af6a); }
+.pg-promo-k { grid-column: 1; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold, #d4af6a); }
+.pg-promo b { grid-column: 1; font-family: var(--f-display); font-weight: 500; font-size: 1.3rem; color: var(--ink); }
+.pg-promo span:not(.pg-promo-k) { grid-column: 1; color: var(--mute); font-size: var(--t-sm); }
+.pg-promo i { grid-column: 2; grid-row: 1 / 4; font-style: normal; font-size: 1.6rem; color: var(--gold, #d4af6a); }

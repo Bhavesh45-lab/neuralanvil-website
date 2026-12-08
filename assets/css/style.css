@@ -1147,3 +1147,5 @@ a.col:hover .viz { opacity: 1; }
   .inst-emblem .viz-lg { height: 240px; }
 }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; gap: .6rem 1.4rem; } .marquee-track span[aria-hidden] { display: none; } }
+
+.lab-teaser-ctas { display: flex; gap: .7rem; flex-wrap: wrap; }

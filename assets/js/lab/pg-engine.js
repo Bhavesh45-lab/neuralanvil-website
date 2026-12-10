@@ -243,7 +243,7 @@
     const qv = ctx.qvec;
     const hits = await store.search(qv);
     const k = ctx.opts.topk, thr = Embedder.threshold;
-    const top = hits.slice(0, k), kept = top.filter((h) => h.s >= thr && h.s >= hits[0].s * (Embedder.mode === "minilm" ? 0.8 : 0.72));
+    const top = hits.slice(0, k), kept = top.filter((h) => h.s >= thr && h.s >= hits[0].s * (Embedder.mode === "minilm" ? 0.84 : 0.72));
     // pick evidence sentences inside the kept chunks by sentence similarity
     let evidence = [];
     if (kept.length) {
@@ -270,7 +270,7 @@
     kb: {
       name: "Knowledge base", short: "Vector DB", icon: "📚", desc: "Searches Northwind's internal handbook (policies, plans, SLAs) with embeddings.",
       intents: ["company policy", "how many days of annual leave", "refund policy for annual plan", "uptime SLA guarantee", "laptop hacked security incident", "travel expense hotel limit", "where is customer data stored", "pricing plans cost", "remote work allowance", "learning budget"],
-      rule: /polic|leave|holiday|refund|uptime|sla|laptop|hack|security|expense|travel|hotel|reimburs|pricing|plan\b|plans|data (?:stored|residency)|remote|allowance|learning budget|handbook|northwind/i,
+      rule: /polic|leave|holiday|refund|uptime|sla\b|laptop|hack|phish|security|incident|report (?:a|an|it)|expense|travel|hotel|reimburs|pricing|plan\b|plans|customer data|data (?:stored|kept|residency|location)|remote|work from home|allowance|learning budget|gift|handbook|northwind/i,
       run: (task, ctx) => retrieve(kbStore, task, ctx, "kb"),
     },
     web: {
@@ -318,7 +318,7 @@
     email: {
       name: "Email", short: "needs approval", icon: "✉️", desc: "Drafts an email from the agent's findings. Sending always waits for a human to approve.",
       intents: ["email this to the team", "send a summary to finance", "notify support by email", "draft an email"],
-      rule: /\b(e-?mail|mail|send (?:it|this|a summary)|notify)\b/i,
+      rule: /\b(?:e-?mail|send|forward|mail)\s+(?:(?:it|this|that|them|me|us|him|her|a|an|the)\b|[\w.+-]+@)|\bnotify\b/i,
       run: async (task, ctx) => {
         const t = task.toLowerCase();
         const to = (task.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [])[0] || (/support/.test(t) ? "support@northwind.example" : /finance/.test(t) ? "finance@northwind.example" : /\bhr\b|people team/.test(t) ? "hr@northwind.example" : /sales/.test(t) ? "sales@northwind.example" : "team@northwind.example");
@@ -363,12 +363,13 @@
     }).sort((a, b) => b.score - a.score);
     const usable = all.filter((x) => connected.includes(x.tool));
     const best = usable[0] ? usable[0].score : 0;
-    let chosen = usable.filter((x) => x.score >= 0.45 && x.score >= best - 0.35).slice(0, 3).map((x) => x.tool);
+    let chosen = usable.filter((x) => x.score >= 0.45 && x.score >= best - 0.35 && (x.tool !== "email" || x.rule)).slice(0, 3).map((x) => x.tool);
     // "share of total" after a SQL lookup needs the calculator too
     if (chosen.includes("sql") && connected.includes("calc") && /share|percent|proportion/i.test(task) && !chosen.includes("calc")) chosen.push("calc");
-    if (!chosen.length && usable[0] && usable[0].score >= 0.3) chosen = [usable[0].tool];
+    const fallback = usable.find((x) => x.tool !== "email" || x.rule);
+    if (!chosen.length && fallback && fallback.score >= 0.3) chosen = [fallback.tool];
     chosen.sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
-    const missing = all.filter((x) => x.score >= 0.45 && !connected.includes(x.tool)).map((x) => x.tool);
+    const missing = all.filter((x) => x.score >= 0.45 && !connected.includes(x.tool) && (x.tool !== "email" || x.rule)).map((x) => x.tool);
     all.forEach((x) => (x.chosen = chosen.includes(x.tool)));
     return { scores: all, chosen, missing };
   }

@@ -7,7 +7,7 @@
 (() => {
   const CHANNEL = "UChFVNyFah39gclok8yCbX1w";
   const UPLOADS = "UU" + CHANNEL.slice(2);
-  const CHANNEL_URL = "https://www.youtube.com/@NuralAnvil45";
+  const CHANNEL_URL = "https://www.youtube.com/@NeuralAnvil";
   const root = document.querySelector("[data-yt]");
   if (!root) return;
   const dataUrl = root.dataset.src;

@@ -1149,3 +1149,39 @@ a.col:hover .viz { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; gap: .6rem 1.4rem; } .marquee-track span[aria-hidden] { display: none; } }
 
 .lab-teaser-ctas { display: flex; gap: .7rem; flex-wrap: wrap; }
+
+/* ==========================================================
+   Hero video (globe over Earth), right-aligned and edge-blended
+   ========================================================== */
+.hero-media {
+  position: absolute; z-index: 1; right: max(0px, calc((100vw - 1500px) / 2)); bottom: 0;
+  width: min(58vw, 880px); aspect-ratio: 680 / 650; max-height: calc(100% - 60px); pointer-events: none;
+  /* feather the left edge into the sky, and the top and bottom into the page */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 18%, #000 46%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+          mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 18%, #000 46%), linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+          mask-composite: intersect;
+}
+.hero-video {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block;
+  background: transparent;
+  transform: translate3d(0, calc(var(--sy, 0) * -.1px), 0) scale(calc(1.02 + var(--sy, 0) / 5000));
+  will-change: transform;
+}
+/* the poster shows instantly; the moving video fades over it once the first frame is ready */
+.hero-video { opacity: .98; }
+.hero--video .hero-spacer { min-height: 1px; margin: 0; }
+.hero--video .hero-copy { position: relative; z-index: 2; }
+.hero--video .hero-inner { z-index: 2; }
+
+@media (max-width: 860px) {
+  /* phones and small tablets: the globe sits above the headline */
+  .hero-media {
+    top: 72px; bottom: auto; left: 50%; right: auto; translate: -50% 0; width: min(100%, 560px); height: auto; max-height: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 70%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 70%, transparent 100%);
+  }
+  .hero-video { transform: none; will-change: auto; }
+  .hero--video .hero-spacer { order: -1; width: min(100%, 560px); aspect-ratio: 680 / 560; margin: 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-video { transform: none; } }

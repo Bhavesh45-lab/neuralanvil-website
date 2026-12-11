@@ -23,9 +23,7 @@
   <script src="assets/js/motion.js" defer></script>
   <script src="assets/js/constellation.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
-  <link rel="preload" as="image" href="assets/video/hero-globe-poster.webp" fetchpriority="high">
   <script src="assets/js/forge.js" defer></script>
-  <script src="assets/js/hero-video.js" defer></script>
   <script src="assets/js/rag-explorer.js" defer></script>
   <script src="assets/js/viz.js" defer></script>
 </head>
@@ -46,16 +44,8 @@
   </header>
 
   <main id="main">
-    <section class="hero hero--video" aria-labelledby="hero-title">
-      <canvas id="forge" aria-hidden="true" data-mode="sky"></canvas>
-      <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" muted loop playsinline preload="none" poster="assets/video/hero-globe-poster.webp" data-hero-video>
-          <source src="assets/video/hero-globe-m.webm" type="video/webm" media="(max-width: 860px)">
-          <source src="assets/video/hero-globe-m.mp4" type="video/mp4" media="(max-width: 860px)">
-          <source src="assets/video/hero-globe.webm" type="video/webm">
-          <source src="assets/video/hero-globe.mp4" type="video/mp4">
-        </video>
-      </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="forge" aria-hidden="true" data-earth="assets/img/earth-night.webp"></canvas>
       <div class="hero-grid-lines" aria-hidden="true"></div>
       <div class="wrap hero-inner">
         <div class="hero-copy">
@@ -71,7 +61,16 @@
             <a class="link-plain" href="lab/">Try the live demos</a>
           </div>
         </div>
-        <div class="hero-emblem hero-spacer" aria-hidden="true"></div>
+        <div class="hero-emblem" aria-hidden="true">
+          <div class="beam"></div>
+          <div class="halo"></div>
+          <div class="emblem">
+            <img src="assets/img/brand/mark.png" alt="" width="525" height="470">
+            <span class="sheen" style="-webkit-mask-image:url('assets/img/brand/mark.png');mask-image:url('assets/img/brand/mark.png')"></span>
+            <span class="spine"></span>
+            <i class="node" style="--x:50.1%;--y:8.5%;--k:4"></i><i class="node" style="--x:50.1%;--y:27.9%;--k:3"></i><i class="node" style="--x:28%;--y:44.3%;--k:2"></i><i class="node" style="--x:72.2%;--y:44.3%;--k:2"></i><i class="node" style="--x:50.1%;--y:61.9%;--k:1"></i><i class="node" style="--x:28.2%;--y:64.3%;--k:1"></i><i class="node" style="--x:72%;--y:64.3%;--k:1"></i><i class="node" style="--x:50.1%;--y:92.8%;--k:0"></i>
+          </div>
+        </div>
       </div>
     </section>
 

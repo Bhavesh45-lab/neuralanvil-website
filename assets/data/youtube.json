@@ -1,4 +1,110 @@
 {
   "channel": "UChFVNyFah39gclok8yCbX1w",
-  "videos": []
+  "videos": [
+    {
+      "id": "6O2HYnthwOQ",
+      "title": "Neural Anvil — How AI Really Works, From the Math Up",
+      "published": "2026-12-10T13:36:04+00:00",
+      "description": "Neural Anvil explains how AI really works, layer by layer, from the math up.\n\n▸ Foundations: the linear algebra, probability and statistics behind AI\n▸ Models: neural networks, CNNs, transformers and how LLMs learn\n▸ Systems: RAG, agents an",
+      "short": false
+    },
+    {
+      "id": "O4j7ocTSynI",
+      "title": "Joint Probability for ML: Marginals, Covariance & Correlation, Explained",
+      "published": "2026-12-10T08:14:52+00:00",
+      "description": "Do customers who buy more pens also buy more notebooks? In this video we follow one real stationery shop to understand joint probability distributions from the ground up, step by step, with every calculation shown.\n \nYou'll learn:\n• What a ",
+      "short": false
+    },
+    {
+      "id": "nJ_qi_rsEDk",
+      "title": "Bayes' Theorem: Which Machine Made the Defect?",
+      "published": "2026-12-10T04:53:59+00:00",
+      "description": "A factory has three machines. An inspector finds a defective item. Which machine made it? In this video we answer that question step by step, with formulas AND with real counts you can picture, to understand probability and Bayes' theorem f",
+      "short": false
+    },
+    {
+      "id": "bFNxpTs24zI",
+      "title": "Descriptive Statistics for ML: Mean, Median, SD & Outliers",
+      "published": "2026-12-09T04:15:43+00:00",
+      "description": "Before any machine learning model is trained, you need to understand your data. In this video we use one real-life example, 15 food deliveries from one restaurant, to explain descriptive statistics from the ground up: center, spread, shape ",
+      "short": false
+    },
+    {
+      "id": "mipKVGnq7BI",
+      "title": "Support Vector Machines Explained: Hard vs Soft Margin",
+      "published": "2026-12-08T18:48:54+00:00",
+      "description": "How does a Support Vector Machine decide where to draw the line? In this video we follow one real example, a fruit factory sorting apples from oranges with a camera, to understand SVM from the ground up.\n\nYou'll learn:\n• What the margin is,",
+      "short": false
+    },
+    {
+      "id": "fWx5ObUy6u4",
+      "title": "How to Write a System Prompt That Actually Works",
+      "published": "2026-11-27T12:01:40+00:00",
+      "description": "Your AI assistant rambles, invents policies, and forgets its output format? The problem usually isn't the model. It's the system prompt.\n\nIn 5 minutes, learn how to write a system prompt that holds up in production: the 6-part anatomy, 6 pr",
+      "short": false
+    },
+    {
+      "id": "vSnKPDCI9k4",
+      "title": "AI predictive maintenance in manufacturing",
+      "published": "2026-11-26T09:15:16+00:00",
+      "description": "#shorts #youtubeshorts",
+      "short": true
+    },
+    {
+      "id": "S7rPTeH6G6g",
+      "title": "Is That Really Them? AI Voice Clones Explained (Protect Your Family)",
+      "published": "2026-11-22T11:02:31+00:00",
+      "description": "\"Mom, it's me… I'm in trouble.\" It sounds exactly like your son, but it isn't him. It's an AI voice clone.\n\nAI can now copy a voice from just a few seconds of audio, and even fake a face on a live video call. In under 5 minutes, see how voi",
+      "short": false
+    },
+    {
+      "id": "8sCdYqdYro0",
+      "title": "You used AI 8 times before 9 AM… and never noticed 🤯",
+      "published": "2026-11-20T19:26:25+00:00",
+      "description": "You used AI 8 times before 9 AM… and never noticed 🤯",
+      "short": true
+    },
+    {
+      "id": "voYpiyNyEPs",
+      "title": "How AI Runs an ECU Factory in 50 Seconds",
+      "published": "2026-11-20T11:12:43+00:00",
+      "description": "#smartfactory   #industry40  #manufacturing  #ECU #automotiveelectronics  #machinelearning  #robotics  #automation  #Engineering #techshorts #ai",
+      "short": true
+    },
+    {
+      "id": "wCpqMWxj6A8",
+      "title": "How AI Runs an ECU Production Line: 6 Stations Explained Step by Step",
+      "published": "2026-11-20T11:06:38+00:00",
+      "description": "How can AI make an automotive ECU production line smarter, catching defects earlier, using past data, and helping engineers find root causes in minutes instead of hours?\n\nIn this video we walk through a 6-station ECU line, step by step, and",
+      "short": false
+    },
+    {
+      "id": "F3EwERJoHbQ",
+      "title": "RAG Explained: How LLMs Answer From Your Own Data (Full Architecture, 7 min)",
+      "published": "2026-11-20T06:30:57+00:00",
+      "description": "How does an AI answer questions about YOUR company's data? This 7-minute visual guide explains the complete LLM + RAG (Retrieval-Augmented Generation) architecture, step by step, from raw documents to a grounded answer with citations.\n\nYou'",
+      "short": false
+    },
+    {
+      "id": "nGRPWuKBglk",
+      "title": "NEURAL ANVIL™ | Forging the Future of Intelligence",
+      "published": "2026-11-19T14:29:05+00:00",
+      "description": "# NEURAL ANVIL™ | Forging the Future of Intelligence\n\n**The future of intelligence is not simply something we wait for. It is something we build.**\n\nIntroducing **NEURAL ANVIL™** — an initiative dedicated to advancing the ideas, systems, an",
+      "short": false
+    },
+    {
+      "id": "LGZqKPPMaB4",
+      "title": "How a CNN Sees an Image (explained with a cat)",
+      "published": "2026-09-12T16:10:48+00:00",
+      "description": "A convolutional network doesn't see a cat. It sees edges, then textures, then ears — and only at the very last layer does it see \"cat\".\n\nThis walks through what actually happens to an image as it moves through a CNN: the convolution window,",
+      "short": false
+    },
+    {
+      "id": "4cRQ1NjKPDs",
+      "title": "How an LLM actually learns: backpropagation, one token at a time",
+      "published": "2026-09-12T07:39:32+00:00",
+      "description": "An LLM doesn't learn sentences. It learns one wrong guess at a time, and backpropagation is how the correction travels backwards.\n\nThis follows a single training step end to end: the forward pass producing a next-token prediction, the loss ",
+      "short": false
+    }
+  ]
 }

@@ -7,8 +7,6 @@
   const ctx = canvas.getContext("2d");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const emblem = document.querySelector(".emblem img");
-  // data-mode="sky": stars only (used when the hero video supplies the globe and Earth)
-  const skyOnly = canvas.dataset.mode === "sky";
   // Night-side Earth rendered from real geography: the top cap of a globe of radius EARTH_R px
   const EARTH_R = 2400;
   const earth = new Image();
@@ -301,12 +299,10 @@
       ctx.fillStyle = `rgba(200,225,255,${s.a * tw})`;
       ctx.fillRect(s.x - px * 3, s.y - py * 3, s.r, s.r);
     }
-    if (!skyOnly) {
-      rays(t);
-      network(t);
-      drawPlanet(t);
-      sun(t);
-    }
+    rays(t);
+    network(t);
+    drawPlanet(t);
+    sun(t);
     if (!reduce) requestAnimationFrame(frame);
   }
 

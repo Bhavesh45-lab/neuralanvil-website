@@ -1149,3 +1149,23 @@ a.col:hover .viz { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; flex-wrap: wrap; width: auto; gap: .6rem 1.4rem; } .marquee-track span[aria-hidden] { display: none; } }
 
 .lab-teaser-ctas { display: flex; gap: .7rem; flex-wrap: wrap; }
+
+/* ==========================================================
+   Trust fixes (Dec 2026): reference builds, who's behind it,
+   track status, latest article date, privacy page
+   ========================================================== */
+a.model, a.principle { display: block; color: inherit; text-decoration: none; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+a.model:hover, a.principle:hover { transform: translateY(-3px); }
+a.principle:hover h3 { color: var(--arc); }
+.who-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; }
+.who-list li { position: relative; padding-left: 1.3rem; color: var(--mute-2, #4a5568); }
+.who-list li::before { content: "→"; position: absolute; left: 0; color: var(--arc-deep, #0a5bd8); }
+.who-list a { color: var(--arc-deep, #0a5bd8); font-weight: 600; }
+.track-status { display: block; margin-top: .6rem; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: #1f9d63; }
+.track-status.is-soon { color: #b0812f; }
+.latest-date { display: inline-block; margin-left: .4rem; font-size: .85em; color: var(--arc); white-space: nowrap; }
+.privacy .prose { max-width: 72ch; }
+.privacy .prose h2 { margin-top: 2.2rem; }
+.foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.principles.principles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .principles.principles-3 { grid-template-columns: 1fr; } }

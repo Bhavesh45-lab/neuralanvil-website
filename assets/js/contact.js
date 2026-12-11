@@ -41,7 +41,7 @@
       try {
         const payload = {
           name: data.get("name"), email: data.get("email"), company: data.get("company") || "-",
-          budget: data.get("budget"), interested_in: interests, message: data.get("message"),
+          interested_in: interests, message: data.get("message"),
           page: location.href,
           _subject: `New enquiry from ${data.get("name")} (neuralanvilai.com)`,
           _replyto: data.get("email"), _template: "table", _captcha: "false",
@@ -56,8 +56,8 @@
       return;
     }
 
-    const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nCompany: ${data.get("company") || "-"}\nInterested in: ${interests}\nBudget: ${data.get("budget")}\n\n${data.get("message")}`;
-    location.href = `mailto:${TO}?subject=${encodeURIComponent("Project enquiry from " + data.get("name"))}&body=${encodeURIComponent(body)}`;
+    const body = `Name: ${data.get("name")}\nEmail: ${data.get("email")}\nCompany: ${data.get("company") || "-"}\nInterested in: ${interests}\n\n${data.get("message")}`;
+    location.href = `mailto:${TO}?subject=${encodeURIComponent("Enquiry from " + data.get("name"))}&body=${encodeURIComponent(body)}`;
     status.textContent = "Your email app is opening with the message ready to send.";
   });
 })();

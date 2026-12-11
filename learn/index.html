@@ -9,7 +9,7 @@ description: Structured lessons on the mathematics, architectures and engineerin
   <div class="wrap">
     <span class="eyebrow"><span>Neural Anvil <b>Academy.</b></span></span>
     <h1>Learn AI from <span class="grad">first principles.</span></h1>
-    <p class="lede">Four tracks, each a sequence of short lessons. Start with the maths, or join where your knowledge ends.</p>
+    <p class="lede">Short lessons that build on each other, grouped into four tracks. Lessons go live as they are finished; start with the maths, or join where your knowledge ends.</p>
   </div>
 </section>
 
@@ -18,7 +18,7 @@ description: Structured lessons on the mathematics, architectures and engineerin
     {% for t in site.tracks %}
     {% assign lessons = site.lessons | where: "track", t.id | sort: "order" %}
     <div class="row{% unless forloop.first %} row-sub{% endunless %}">
-      <div class="row-label"><span class="label">{{ t.level }}</span></div>
+      <div class="row-label"><span class="label">{{ t.level }}</span>{% if lessons.size > 0 %}<span class="track-status">{{ lessons.size }} lesson{% if lessons.size > 1 %}s{% endif %} live</span>{% else %}<span class="track-status is-soon">In production</span>{% endif %}</div>
       <div class="row-main track-row">
         <div>
           <h2 class="headline track-title">{{ t.name }}</h2>
@@ -31,7 +31,7 @@ description: Structured lessons on the mathematics, architectures and engineerin
           {% endfor %}
         </ol>
         {% else %}
-        <p class="note">Lessons for this track are being written. Subscribe on YouTube to hear when they land.</p>
+        <p class="note"><b>In production.</b> Lessons for this track are being written now. Subscribe on YouTube to hear when the first one lands.</p>
         {% endif %}
       </div>
     </div>

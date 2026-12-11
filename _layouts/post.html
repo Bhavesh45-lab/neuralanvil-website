@@ -10,7 +10,7 @@ layout: default
       <h1>{{ page.title }}</h1>
       {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
       <div class="post-meta">
-        <span>{{ page.author | default: "Neural Anvil" }}</span>
+        <span>By <a href="/institute/#who">{{ page.author | default: "Neural Anvil" }}</a></span>
         <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>
         <span data-readtime></span>
       </div>
@@ -56,7 +56,7 @@ layout: default
     <p class="lede">New breakdowns of RAG, agents and LLM internals every week on our channel.</p>
     <div class="actions">
       <a class="btn btn-white" href="https://www.youtube.com/@NeuralAnvil" target="_blank" rel="noopener">Subscribe on YouTube <span aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="/contact/">Build this with us</a>
+      <a class="btn btn-line" href="/lab/">Try it in the Lab</a>
     </div>
   </div>
 </section>

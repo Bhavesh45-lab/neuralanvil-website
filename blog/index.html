@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Blog
-description: Original writing on RAG, AI agents, prompting and LLM internals from the Neural Anvil team.
+description: Original writing on RAG, AI agents, prompting and LLM internals from Neural Anvil.
 ---
 {% assign posts = site.posts %}
 {% assign lead = posts.first %}
@@ -11,7 +11,7 @@ description: Original writing on RAG, AI agents, prompting and LLM internals fro
   <div class="wrap">
     <span class="eyebrow"><span>Neural Anvil <b>blog.</b></span></span>
     <h1>Notes from the <span class="grad">forge.</span></h1>
-    <p class="lede">How we design, build and debug AI systems, written by engineers who ship them. New articles every week.</p>
+    <p class="lede">How we design, build and debug AI systems, written by an engineer who ships them. New articles every week.{% if lead %} <span class="latest-date">Latest: {{ lead.date | date: "%-d %B %Y" }}</span>{% endif %}</p>
   </div>
 </section>
 

@@ -470,13 +470,13 @@
     emit({ type: "stage", name: "prompt", stage }); emit({ type: "stage", name: "tokens", stage }); emit({ type: "stage", name: "embedding", stage });
 
     async function runAssistant(agent, subtask, carry = [], shared = {}) {
-      emit({ type: "agent", node: agent.id, text: `${agent.name} is working on: “${subtask}”` });
+      emit({ type: "agent", node: agent.id, task: subtask, text: `${agent.name} is working on: “${subtask}”` });
       const tools = childrenOf(agent.id).filter((n) => n.kind === "tool");
       const reviewers = childrenOf(agent.id).filter((n) => n.kind === "agent" && n.type === "reviewer");
       const sv = subtask === task ? qvec : (await Embedder.embed([subtask]))[0];
       const r = await route(subtask, sv, tools.map((t) => t.type));
       stage.route = { agent: agent.name, ...r, task: subtask };
-      emit({ type: "route", node: agent.id, ...r, tools });
+      emit({ type: "route", node: agent.id, task: subtask, ...r, tools });
       emit({ type: "stage", name: "route", stage });
       r.missing.forEach((m) => emit({ type: "warn", text: `This looks like a job for ${TOOLS[m].icon} ${TOOLS[m].name}, but ${agent.name} isn't connected to it. Drag a connection to add it.` }));
       const ctx = { qvec: sv, opts, vars: shared, facts: [], carry, stage, approve: hooks.approve };
@@ -512,7 +512,7 @@
       await hooks.pause(300);
       const checks = [];
       const srcFacts = draft.facts.filter((f) => f.src && !f.src.tool);
-      const nums = (draft.text.match(/₹?\d[\d,.]*%?/g) || []).filter((n) => !/^\[\d+\]$/.test(n));
+      const nums = (draft.text.replace(/\[\d+\]/g, "").match(/₹?\d[\d,.]*%?/g) || []);
       const unsupported = nums.filter((n) => !draft.facts.some((f) => f.text.includes(n.replace(/[.,]$/, ""))));
       checks.push({ ok: !unsupported.length, text: unsupported.length ? `Numbers not found in any source: ${unsupported.join(", ")}` : `All ${nums.length} numbers trace back to a source or tool` });
       const hasCites = !srcFacts.length || /\[\d+\]/.test(draft.text);
@@ -524,7 +524,7 @@
       let text = draft.text;
       if (drifted) text = text.split(/(?<=[.!?\]])\s+/).filter((s) => !/\(drifted\)/.test(s)).join(" ").replace(/\s*\(drifted\)/g, "");
       const ok = checks.every((c) => c.ok) || (drifted && checks.filter((c) => !c.ok).length === 1);
-      emit({ type: "review", node: rv.id, checks, verdict: checks.every((c) => c.ok) ? "approved" : drifted && ok ? "fixed" : "flagged" });
+      emit({ type: "review", node: rv.id, draft: draft.text, checks, verdict: checks.every((c) => c.ok) ? "approved" : drifted && ok ? "fixed" : "flagged" });
       return { ...draft, text };
     }
 
@@ -536,7 +536,7 @@
         return runAssistant({ ...agent, type: "assistant" }, task);
       }
       const subs = splitTask(task);
-      emit({ type: "agent", node: agent.id, text: `${agent.name} split the request into ${subs.length} sub-task${subs.length > 1 ? "s" : ""}: ` + subs.map((s) => `“${s}”`).join(" · ") });
+      emit({ type: "agent", node: agent.id, task, planner: true, subs, text: `${agent.name} split the request into ${subs.length} sub-task${subs.length > 1 ? "s" : ""}: ` + subs.map((s) => `“${s}”`).join(" · ") });
       const parts = [], shared = {}; let carry = [];
       for (const s of subs) {
         const sv = (await Embedder.embed([s]))[0];

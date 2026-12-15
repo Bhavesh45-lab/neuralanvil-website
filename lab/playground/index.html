@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agent Playground: build an AI agent, see every step | Neural Anvil</title>
-  <meta name="description" content="Drag agents and tools onto a canvas, wire them together, run an instruction and watch tokens, embeddings, tool routing, vector search, prompt augmentation and the answer, step by step.">
+  <meta name="description" content="An n8n-style workflow editor in your browser: wire AI agents to tools, send a message, and open any node to see its input and output, from tokens and embeddings to vector search and the final answer.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://neuralanvilai.com/lab/playground/">
   <meta property="og:type" content="website">
@@ -51,107 +51,107 @@
         <a class="pg-crumb" href="../">← The Lab</a>
         <span class="eyebrow">Experiment · Agent Playground</span>
         <h1>Build an AI agent. <span class="grad">Watch it think.</span></h1>
-        <p class="lede">Drag agents and tools onto the canvas, connect them, and give an instruction. Then follow every step: how your words become tokens and vectors, how the agent picks its tools, what the vector search finds, the exact prompt the model receives, and the answer.</p>
+        <p class="lede">A workflow editor like n8n’s, running entirely in your browser. Wire AI agents to tools, send a chat message, and watch each node light up. Open any node to see exactly what went in and what came out: tokens, vectors, tool choices, retrieved passages, the final prompt and the answer.</p>
         <div class="pg-truth">
           <span><b>Real</b> tokenizer &amp; embeddings</span><span><b>Real</b> vector search</span><span><b>Real</b> tool routing &amp; tools</span><span><b>Simulated</b> final wording <a href="#how" class="pg-why">why?</a></span>
         </div>
       </div>
     </section>
 
-    <section class="pg-bench" aria-label="Agent workbench">
+    <section class="pg-bench tone-light" aria-label="Agent workflow editor">
       <div class="wrap">
-        <div class="pg-toolbar">
-          <div class="pg-templates" role="group" aria-label="Templates">
-            <span class="pg-k">Start from</span>
-            <button class="chip" data-template="rag" aria-pressed="true">RAG assistant</button>
-            <button class="chip" data-template="analyst" aria-pressed="false">Analyst with tools</button>
-            <button class="chip" data-template="team" aria-pressed="false">Multi-agent team</button>
-            <button class="chip" data-template="blank" aria-pressed="false">Blank canvas</button>
+        <div class="nx" data-nx>
+          <header class="nx-top">
+            <div class="nx-crumbs">
+              <span class="nx-proj">Lab</span><span class="nx-sep" aria-hidden="true">/</span>
+              <input class="nx-name" data-wf-name value="RAG assistant" maxlength="40" aria-label="Workflow name">
+              <span class="nx-tag">runs in your browser</span>
+            </div>
+            <div class="nx-tabs" role="tablist" aria-label="View">
+              <button type="button" role="tab" aria-selected="true" data-tab="editor">Editor</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="executions">Executions <span class="nx-count" data-exec-count></span></button>
+            </div>
+            <div class="nx-top-r">
+              <span class="status is-loading pg-model" data-model>Loading MiniLM…</span>
+              <div class="nx-menu">
+                <button type="button" class="nx-btn" data-templates-btn aria-haspopup="menu" aria-expanded="false">Templates <span aria-hidden="true">▾</span></button>
+                <div class="nx-pop" role="menu" aria-label="Templates" data-templates hidden></div>
+              </div>
+            </div>
+          </header>
+
+          <div class="nx-body">
+            <nav class="nx-rail" aria-label="Editor sections">
+              <button type="button" data-rail-editor title="Workflow editor" aria-label="Workflow editor"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="19" cy="18" r="2.6"/><path d="M7.5 11 16.5 7M7.5 13l9 4"/></svg></button>
+              <button type="button" data-rail-templates title="Templates" aria-label="Templates"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+              <button type="button" data-rail-execs title="Executions" aria-label="Executions"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></button>
+              <a href="#kb" title="Knowledge base documents" aria-label="Knowledge base documents"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7.5" ry="2.8"/><path d="M4.5 6v12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V6M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></a>
+              <a href="#how" title="How this maps to real frameworks" aria-label="How this maps to real frameworks"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.7 9.4a2.4 2.4 0 1 1 3.3 2.2c-.6.3-1 .8-1 1.5v.6M12 16.6v.4"/></svg></a>
+            </nav>
+
+            <div class="nx-main">
+              <div class="nx-canvas" data-canvas tabindex="0" aria-label="Workflow canvas. Drag empty space to pan, Ctrl and scroll to zoom, N to add a node, Delete to remove the selected one, 1 to fit.">
+                <div class="nx-world" data-world>
+                  <svg class="nx-edges" data-edges aria-hidden="true"><defs><marker id="nxArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6d7f9e"/></marker></defs></svg>
+                  <div class="nx-nodes" data-nodes></div>
+                </div>
+                <div class="nx-banner" data-banner hidden><span></span><button type="button">Back to latest</button></div>
+                <div class="nx-flash" data-flash role="status" aria-live="polite"></div>
+                <button type="button" class="nx-add" data-open-panel aria-label="Open the nodes panel" title="Add a node (N)">+</button>
+                <div class="nx-ctrls" role="group" aria-label="Canvas controls">
+                  <button type="button" data-zoom="fit" title="Fit to view (1)" aria-label="Fit to view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+                  <button type="button" data-zoom="in" title="Zoom in (+)" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></button>
+                  <button type="button" data-zoom="out" title="Zoom out (−)" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+                  <button type="button" data-tidy title="Tidy up" aria-label="Tidy up the layout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h16M4 18h7"/></svg></button>
+                </div>
+                <button type="button" class="nx-exec" data-exec>▶ Execute workflow</button>
+                <p class="nx-hint-bar">Drag to pan · Ctrl + scroll to zoom · double-click a node to open it</p>
+                <aside class="nx-panel" data-panel hidden aria-label="Nodes panel">
+                  <div class="nx-panel-hd"><b data-panel-title>Add a node</b><button type="button" data-close-panel aria-label="Close nodes panel">✕</button></div>
+                  <label class="sr-only" for="nx-search">Search nodes</label>
+                  <input class="nx-search" id="nx-search" data-search placeholder="Search nodes…" autocomplete="off">
+                  <div class="nx-panel-list" data-panel-list></div>
+                  <p class="nx-panel-tip">Click to add, or drag onto the canvas.</p>
+                </aside>
+              </div>
+              <div class="nx-execs" data-execs hidden></div>
+
+              <div class="nx-dock" data-dock data-show="chat">
+                <div class="nx-dock-hd">
+                  <div class="nx-dock-tabs" role="tablist" aria-label="Panels"><button type="button" role="tab" data-dt="chat" aria-selected="true">Chat</button><button type="button" role="tab" data-dt="logs" aria-selected="false">Logs</button></div>
+                  <span class="nx-dock-meta" data-logs-meta></span>
+                  <button type="button" class="nx-collapse" data-collapse aria-expanded="true" aria-label="Collapse panel">▾</button>
+                </div>
+                <div class="nx-dock-bd">
+                  <section class="nx-chatbox" aria-label="Chat">
+                    <h3 class="nx-col-h">Chat</h3>
+                    <div class="nx-chat" data-chat aria-live="polite"></div>
+                    <div class="nx-suggest" data-suggest aria-label="Example messages"></div>
+                    <form class="nx-chat-form" data-chat-form>
+                      <label class="sr-only" for="nx-chat-in">Message</label>
+                      <input class="nx-chat-in" id="nx-chat-in" autocomplete="off" placeholder="Type a message, or pick one above…">
+                      <button type="submit" class="nx-send" data-send aria-label="Send and execute">➤</button>
+                    </form>
+                  </section>
+                  <section class="nx-logsbox" aria-label="Logs">
+                    <h3 class="nx-col-h">Logs</h3>
+                    <div class="nx-logs" data-logs></div>
+                  </section>
+                  <section class="nx-detail" data-detail aria-label="Step input and output"></section>
+                </div>
+              </div>
+            </div>
           </div>
-          <span class="status is-loading pg-model" data-model>Loading MiniLM…</span>
-        </div>
-
-        <div class="pg-grid">
-          <aside class="pg-palette" aria-label="Components">
-            <h2>Agents</h2>
-            <div data-palette="agent"></div>
-            <h2>Tools</h2>
-            <div data-palette="tool"></div>
-            <p class="pg-tip">Drag onto the canvas or click to add. Wire from <b>●</b> to a node.</p>
-          </aside>
-
-          <div class="pg-canvas" data-canvas tabindex="0" aria-label="Agent canvas. Select a node and press Delete to remove it.">
-            <svg class="pg-edges" data-edges aria-hidden="true">
-              <defs><marker id="pgArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs>
-            </svg>
-            <div class="pg-nodes" data-nodes></div>
-            <div class="pg-canvas-msg" data-canvas-msg aria-live="polite"></div>
-          </div>
-
-          <aside class="pg-inspector" data-inspector aria-label="Inspector" aria-live="polite"></aside>
-        </div>
-
-        <div class="pg-run">
-          <div class="pg-prompts" data-prompts role="group" aria-label="Example instructions"></div>
-          <form class="pg-runrow" data-run-form>
-            <label class="sr-only" for="pg-q">Instruction</label>
-            <input class="input" id="pg-q" autocomplete="off" placeholder="Give your agent an instruction…">
-            <button class="btn-run" type="submit" data-run>Run <span aria-hidden="true">▶</span></button>
-          </form>
-          <div class="pg-settings">
-            <label class="pg-select">System prompt
-              <select data-opt="preset">
-                <option value="concise">Concise</option>
-                <option value="detailed">Detailed analyst</option>
-                <option value="strict">Strictly grounded</option>
-                <option value="friendly">Friendly</option>
-              </select>
-            </label>
-            <label class="slider">Temperature <b data-out="temperature">0.7</b><input type="range" min="0" max="2" step="0.1" value="0.7" data-opt="temperature"></label>
-            <label class="slider">Top-k passages <b data-out="topk">3</b><input type="range" min="1" max="6" step="1" value="3" data-opt="topk"></label>
-            <label class="slider">Chunk size <b data-out="chunk">40 words</b><input type="range" min="15" max="90" step="5" value="40" data-opt="chunk"></label>
-            <button class="btn-soft" type="button" data-compare>Compare all system prompts</button>
-          </div>
+          <div class="nx-ndv" data-ndv hidden role="dialog" aria-modal="true"></div>
         </div>
       </div>
     </section>
 
-    <section class="pg-out">
-      <div class="wrap pg-out-grid">
-        <div>
-          <h2 class="pg-h">Answer</h2>
-          <div class="pg-answer" data-answer aria-live="polite"><p class="pg-empty">Run an instruction to see the answer here.</p></div>
-          <div class="pg-compare" data-compare-out hidden></div>
-        </div>
-        <div>
-          <h2 class="pg-h">Agent trace <span class="pg-sub" data-trace-meta></span></h2>
-          <div class="trace pg-trace" data-trace aria-live="polite"><div class="empty">Each step the agents take will appear here.</div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="pg-hood" aria-labelledby="hood-title">
-      <div class="wrap">
-        <h2 class="pg-h" id="hood-title">Under the hood</h2>
-        <p class="pg-hood-lede">The same seven steps run inside most AI assistants. Click any step to inspect it.</p>
-        <ol class="pg-steps" data-steps>
-          <li><button data-stage="prompt"><i>1</i><b>Prompt</b><span>your words</span></button></li>
-          <li><button data-stage="tokens"><i>2</i><b>Tokens</b><span>text → pieces</span></button></li>
-          <li><button data-stage="embedding"><i>3</i><b>Embedding</b><span>pieces → vector</span></button></li>
-          <li><button data-stage="route"><i>4</i><b>Tool routing</b><span>agent decides</span></button></li>
-          <li><button data-stage="retrieval"><i>5</i><b>Vector search</b><span>find evidence</span></button></li>
-          <li><button data-stage="augment"><i>6</i><b>Augment</b><span>build the prompt</span></button></li>
-          <li><button data-stage="generate"><i>7</i><b>Generate</b><span>write the answer</span></button></li>
-        </ol>
-        <div class="pg-stage panel" data-stage-view><div class="panel-body"><p class="pg-empty">Run an instruction, then click a step.</p></div></div>
-      </div>
-    </section>
-
-    <section class="pg-kb" aria-labelledby="kb-title">
+    <section class="pg-kb" id="kb" aria-labelledby="kb-title">
       <div class="wrap pg-kb-grid">
         <div>
           <h2 class="pg-h" id="kb-title">Your knowledge base</h2>
-          <p class="pg-hood-lede">These documents are chunked and embedded into the vector store the 📚 Knowledge base tool searches. Add your own and ask about it.</p>
+          <p class="pg-hood-lede">These documents are chunked and embedded into the vector store that the 📚 Knowledge base node searches. Add your own, then ask about it in the Chat panel.</p>
           <ul class="pg-docs" data-docs></ul>
         </div>
         <form class="pg-adddoc panel" data-adddoc>
@@ -171,7 +171,7 @@
         <div class="pg-how-grid">
           <div><h3>Agent</h3><p>A language model plus a system prompt plus a set of tools, running in a loop. In LangGraph it's a node; in CrewAI it's an agent with a role.</p></div>
           <div><h3>Tools</h3><p>Functions with a name, a description and inputs. The model reads the descriptions to decide what to call. Here, routing scores come from embedding similarity to each tool's description.</p></div>
-          <div><h3>Orchestration</h3><p>A planner splits work and hands it to specialists; a reviewer checks it before it reaches you. Edges on the canvas are the hand-offs.</p></div>
+          <div><h3>Orchestration</h3><p>A planner splits work and hands it to specialists; a reviewer checks it before it reaches you. Wires on the canvas are the hand-offs: the same idea as connections in n8n or edges in LangGraph.</p></div>
           <div><h3>Retrieval (RAG)</h3><p>Documents are chunked, embedded and stored in a vector database. The question is embedded the same way and the nearest chunks are pasted into the prompt.</p></div>
           <div><h3>Guardrails</h3><p>Thresholds stop weak matches, strict prompts forbid guessing, and actions like sending email wait for human approval.</p></div>
           <div><h3>Why the wording is simulated</h3><p>A real model call needs a server and API keys, which a static page can't hold safely. The final sentences are assembled only from retrieved evidence and tool results, so you can trace every word. Everything before that is the real thing.</p></div>

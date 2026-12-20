@@ -4,11 +4,18 @@ track: llms
 order: 1
 summary: "How a transformer lets every word decide which other words matter, built up from dot products in four small steps."
 duration: 15 min lesson
+scripts: [attention-demo.js]
 ---
 
 Read the sentence *"The bank raised its interest rates, so Priya moved her savings."* You know instantly that **bank** means a financial institution, not a river bank, because of words further along: *interest rates*, *savings*. Attention is the mechanism that lets a transformer do the same thing: every word looks at every other word and decides which ones help explain it.
 
 This lesson builds attention from the dot products you met in [Vectors, dot products and similarity](/learn/vectors-and-similarity/).
+
+## See it work first
+
+Click **bank** below, then switch to the river sentence. The word is the same, but it looks at different neighbours and ends up with a different meaning. The four tabs show the calculation, and the rest of this lesson explains each one.
+
+<div class="attn" data-attention-demo><noscript>Turn on JavaScript to use the interactive attention demo.</noscript></div>
 
 ## Step 1: three roles for every token
 

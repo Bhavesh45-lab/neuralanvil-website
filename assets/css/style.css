@@ -1170,3 +1170,58 @@ a.principle:hover h3 { color: var(--arc); }
 .foot-base a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .principles.principles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 860px) { .principles.principles-3 { grid-template-columns: 1fr; } }
+
+
+/* ---------- Interactive attention demo (lesson) ---------- */
+.prose .attn { background: #050b18; color: #c4cedc; border: 1px solid #16305a; border-radius: 4px; padding: clamp(1rem, 3vw, 1.8rem); margin: 0 0 2em; font-size: 1rem; line-height: 1.55; }
+.prose .attn p { margin: 0; }
+.prose .attn b { color: #fff; font-weight: 600; }
+.attn button { cursor: pointer; background: none; border: 1px solid transparent; }
+.attn-bar { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; justify-content: space-between; }
+.attn-seg { display: inline-flex; border: 1px solid #24446f; border-radius: 3px; }
+.attn-seg button { padding: .5rem .9rem; font-size: .9rem; color: #c4cedc; border-radius: 2px; }
+.attn-seg button[aria-pressed="true"] { background: #f4f7fb; color: #05070a; }
+.attn-mask { display: inline-flex; align-items: center; gap: .5rem; font-size: .9rem; cursor: pointer; }
+.attn-mask input { width: 1.1rem; height: 1.1rem; accent-color: #1fa8ff; }
+.attn-mask span, .prose .attn .attn-hint, .prose .attn .attn-note { color: #93a1b6; }
+.prose .attn .attn-hint { margin-top: 1.2rem; font-size: .92rem; }
+.attn-stage { position: relative; padding-top: 70px; }
+.attn-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.attn-stage path { fill: none; stroke: #1fa8ff; stroke-linecap: round; }
+.attn-words { position: relative; display: flex; flex-wrap: wrap; gap: 2.4rem .2rem; }
+.attn-words button { padding: .3rem .26rem; border-radius: 3px; text-align: center; color: #f4f7fb; background: rgba(31, 168, 255, calc(var(--w, 0) * 1.1)); transition: background .25s; }
+.attn-words button span { display: block; font-family: var(--f-display); font-size: 1.04rem; }
+.attn-words button small { display: block; font-size: .76rem; color: #c4cedc; font-variant-numeric: tabular-nums; }
+.attn-words button:hover { border-color: #3c6ba6; }
+.attn-words button[aria-pressed="true"] { border-color: #fff; }
+.attn-words button.is-hidden span { color: #6f7e95; }
+.attn-words button.is-hidden small { color: #8592a6; }
+.attn-out { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid #16305a; display: grid; gap: .55rem; }
+.attn-read { min-height: 3.1em; }
+.attn-meter { display: grid; grid-template-columns: 3.6rem 1fr 2.6rem; gap: .8rem; align-items: center; font-size: .9rem; }
+.attn-meter i { height: 8px; background: #12233f; border-radius: 4px; overflow: hidden; }
+.attn-meter i b { display: block; height: 100%; background: #1fa8ff; transition: width .35s var(--ease); }
+.attn-meter em { font-style: normal; text-align: right; font-variant-numeric: tabular-nums; }
+.attn-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 1.8rem 0 1rem; border-bottom: 1px solid #24446f; }
+.attn-steps button { padding: .6rem .3rem; font-size: .92rem; color: #a9b6c8; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.attn-steps button small { margin-right: .45em; color: #6fc4ff; }
+.attn-steps button[aria-pressed="true"] { color: #fff; border-bottom-color: #1fa8ff; }
+.attn-explain { min-height: 3.1em; }
+.attn sup, .attn sub { line-height: 0; }
+.attn-scroll { overflow-x: auto; margin: 1rem 0; }
+.prose .attn table { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.prose .attn th, .prose .attn td { padding: .34rem .7rem; border-bottom: 1px solid #11223e; background: none; color: #a9b6c8; white-space: nowrap; text-align: right; }
+.prose .attn th:first-child { text-align: left; color: #f4f7fb; }
+.prose .attn .is-on { background: rgba(31, 168, 255, .13); color: #fff; }
+.prose .attn .is-top th, .prose .attn .is-top td { color: #6fc4ff; }
+.prose .attn .is-hidden th, .prose .attn .is-hidden td { color: #6f7e95; }
+.prose .attn .attn-note { font-size: .84rem; }
+@media (max-width: 620px) {
+  .attn-steps { grid-template-columns: repeat(2, 1fr); }
+  .prose .attn th, .prose .attn td { padding-inline: .4rem; }
+  .prose .attn thead th { white-space: normal; vertical-align: bottom; }
+  .attn-words button { padding-inline: .45rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .attn-words button, .attn-meter i b { transition: none; }
+}

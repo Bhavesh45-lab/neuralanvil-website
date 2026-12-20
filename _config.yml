@@ -13,6 +13,12 @@ kramdown:
 
 permalink: /blog/:title/
 
+# RSS/Atom feed at /feed.xml (GitHub Pages supports this plugin)
+plugins:
+  - jekyll-feed
+feed:
+  path: feed.xml
+
 collections:
   lessons:
     output: true

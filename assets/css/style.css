@@ -1225,3 +1225,6 @@ a.principle:hover h3 { color: var(--arc); }
 @media (prefers-reduced-motion: reduce) {
   .attn-words button, .attn-meter i b { transition: none; }
 }
+
+/* blog: RSS link beside the latest-article date */
+.rss-link { display: inline-block; margin-left: .6rem; font-size: .85em; color: var(--arc); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }

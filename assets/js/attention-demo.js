@@ -73,6 +73,10 @@
 
   const $ = (s) => root.querySelector(s);
   const stage = $(".attn-stage"), svg = $("svg"), wordsEl = $(".attn-words");
+  // Set here as well as in style.css: if the SVG were in normal flow (say, with an old cached stylesheet),
+  // each redraw would make the stage taller and trigger another redraw, forever.
+  stage.style.position = "relative";
+  svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none";
 
   function buildWords() {
     wordsEl.innerHTML = SENTENCES[state.s].words.map((w, j) => `<button type="button" data-i="${j}"><span>${w}</span><small></small></button>`).join("");
@@ -86,7 +90,9 @@
     });
     svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
     const a = btns[state.i];
-    svg.innerHTML = rows.filter((r) => r.j !== state.i && r.w >= .02).map((r) => {
+    // draw arcs only to words on the same line; when the sentence wraps (phones), arcs to other
+    // lines would cut through the text, and those words already show their weight as shading and %.
+    svg.innerHTML = rows.filter((r) => r.j !== state.i && r.w >= .02 && Math.abs(btns[r.j].y - a.y) < 6).map((r) => {
       const b = btns[r.j];
       const lift = Math.min(64, 18 + Math.abs(a.x - b.x) * .16);
       const top = Math.max(4, Math.min(a.y, b.y) - lift);

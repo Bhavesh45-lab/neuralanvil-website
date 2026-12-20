@@ -15,14 +15,15 @@
   <meta property="og:image" content="{% if page.og_image %}{{ site.url }}{{ page.og_image }}{% elsif page.cover %}{{ site.url }}{{ page.cover }}{% else %}{{ site.url }}/assets/img/brand/og-image.jpg{% endif %}">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
+  {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/style.css?v={{ site.time | date: '%s' }}">
   <script src="/assets/js/main.js" defer></script>
   <script src="/assets/js/motion.js" defer></script>
   <script src="/assets/js/constellation.js" defer></script>{% for s in page.scripts %}
-  <script src="/assets/js/{{ s }}" defer></script>{% endfor %}{% if page.math %}
+  <script src="/assets/js/{{ s }}?v={{ site.time | date: '%s' }}" defer></script>{% endfor %}{% if page.math %}
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>{% endif %}

@@ -849,7 +849,7 @@
       case "route": {
         const snap = { route: { agent: name(ev.node), task: ev.task, scores: ev.scores, chosen: ev.chosen, missing: ev.missing } };
         io(ev.node).vout = (el) => RENDER.route(el, snap);
-        ev.missing.forEach((m) => chatMsg("sys warn", `⚠ This looks like a job for ${E.TOOLS[m].icon} ${E.TOOLS[m].name}, but ${esc(name(ev.node))} isn't connected to it.`));
+        // missing tools are reported once, by the engine's own "warn" event
         break;
       }
       case "call": {

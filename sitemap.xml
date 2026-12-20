@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://neuralanvilai.com/</loc><lastmod>2026-12-08</lastmod></url>
@@ -12,4 +15,6 @@
   <url><loc>https://neuralanvilai.com/about/</loc></url>
   <url><loc>https://neuralanvilai.com/education/</loc></url>
   <url><loc>https://neuralanvilai.com/education/videos/</loc></url>
-</urlset>
+{% for post in site.posts %}  <url><loc>{{ site.url }}{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>
+{% endfor %}{% for lesson in site.lessons %}  <url><loc>{{ site.url }}{{ lesson.url }}</loc></url>
+{% endfor %}</urlset>

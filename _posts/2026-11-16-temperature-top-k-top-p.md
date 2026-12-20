@@ -4,7 +4,8 @@ description: "What sampling parameters actually do to a model's next-token proba
 date: 2026-11-16 09:00:00 +0530
 category: LLMs
 tags: [LLMs, sampling, temperature, agents]
-cover: /assets/img/blog/temperature-top-k-top-p.png
+cover: /assets/img/blog/temperature-top-k-top-p.webp
+og_image: /assets/img/blog/temperature-top-k-top-p.png
 math: true
 ---
 

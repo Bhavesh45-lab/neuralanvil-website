@@ -4,7 +4,8 @@ description: "A system prompt is a job description, not a magic spell. The anato
 date: 2026-11-14 09:00:00 +0530
 category: Prompting
 tags: [prompting, system prompts, LLMs, evaluation]
-cover: /assets/img/blog/writing-system-prompts.png
+cover: /assets/img/blog/writing-system-prompts.webp
+og_image: /assets/img/blog/writing-system-prompts.png
 ---
 
 Teams spend weeks choosing a model and twenty minutes writing the system prompt. Then they wonder why the assistant is verbose with customers, invents policy, or forgets the output format by the third turn.

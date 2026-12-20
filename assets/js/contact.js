@@ -49,7 +49,7 @@
         const r = await fetch(FORM_ENDPOINT, { method: "POST", body: JSON.stringify(payload), headers: { "Content-Type": "application/json", Accept: "application/json" } });
         if (!r.ok) throw new Error();
         form.reset();
-        status.textContent = "Message sent. We reply within one business day.";
+        status.textContent = "Message sent. We reply within two business days.";
       } catch {
         status.textContent = `Couldn't send right now. Email us directly at ${TO}.`;
       }

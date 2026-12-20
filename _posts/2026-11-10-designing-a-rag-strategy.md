@@ -4,7 +4,8 @@ description: "Most RAG systems fail before a single token is generated. A field 
 date: 2026-11-10 09:00:00 +0530
 category: RAG
 tags: [RAG, retrieval, embeddings, evaluation]
-cover: /assets/img/blog/designing-a-rag-strategy.png
+cover: /assets/img/blog/designing-a-rag-strategy.webp
+og_image: /assets/img/blog/designing-a-rag-strategy.png
 ---
 
 Every RAG demo looks brilliant. You upload a PDF, ask a question you already know the answer to, and the model quotes the right paragraph back at you. Then the system meets real users, real documents and real questions, and the answers quietly get worse.

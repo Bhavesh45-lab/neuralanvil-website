@@ -4,7 +4,8 @@ description: "From hybrid search and reranking to HyDE, small-to-big retrieval, 
 date: 2026-11-18 09:00:00 +0530
 category: RAG
 tags: [RAG, retrieval, GraphRAG, agents]
-cover: /assets/img/blog/ten-rag-strategies.png
+cover: /assets/img/blog/ten-rag-strategies.webp
+og_image: /assets/img/blog/ten-rag-strategies.png
 ---
 
 "Advanced RAG" is often presented as a menu where more is better: add query rewriting, then HyDE, then a knowledge graph, then an agent on top. In practice every technique costs latency, money and debugging time, and most systems need only two or three of them.

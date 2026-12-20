@@ -4,7 +4,8 @@ description: "Agents are loops, not magic. What happens inside a single agent, w
 date: 2026-11-12 09:00:00 +0530
 category: Agents
 tags: [agents, multi-agent, orchestration, tool use]
-cover: /assets/img/blog/how-multi-agent-systems-work.png
+cover: /assets/img/blog/how-multi-agent-systems-work.webp
+og_image: /assets/img/blog/how-multi-agent-systems-work.png
 math: true
 ---
 

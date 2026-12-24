@@ -5,6 +5,7 @@ date: 2026-12-20 09:00:00 +0530
 category: Agents
 tags: [Agents, tool use, function calling, routing]
 cover: /assets/img/blog/how-ai-agents-choose-tools.webp
+cover_png: /assets/img/blog/how-ai-agents-choose-tools.png
 og_image: /assets/img/blog/how-ai-agents-choose-tools.png
 ---
 

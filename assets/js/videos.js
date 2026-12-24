@@ -46,8 +46,18 @@
     el.type = "button"; el.className = "yt-card"; el.dataset.id = v.id;
     el.setAttribute("aria-label", `Play ${v.title}`);
     el.title = "Play video";
-    el.innerHTML = `<span class="yt-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="yt-play" aria-hidden="true"></span>${v.short ? '<span class="yt-badge">Short</span>' : ""}</span>
+    el.innerHTML = `<span class="yt-thumb"><img loading="lazy" decoding="async" width="1280" height="720" alt=""><span class="yt-play" aria-hidden="true"></span>${v.short ? '<span class="yt-badge">Short</span>' : ""}</span>
       <span class="yt-text"><span class="yt-name">${esc(v.title)}</span><span class="yt-date">${fmt(v.published)}</span></span>`;
+    const thumb=el.querySelector("img");
+    const base="https://i.ytimg.com/vi/"+encodeURIComponent(v.id)+"/";
+    function fallback(){
+      thumb.onerror=thumb.onload=null;
+      thumb.src=base+"hqdefault.jpg";
+    }
+    thumb.onerror=fallback;
+    thumb.onload=()=>{if(thumb.naturalWidth<320)fallback();};
+    if(!v.short&&(watchPage||devicePixelRatio>2)&&!navigator.connection?.saveData)thumb.src=base+"maxresdefault.jpg";
+    else fallback();
     el.addEventListener("click", () => {
       if (watchPage) { location.href = `${watchPage}?v=${v.id}`; return; }
       play(v);

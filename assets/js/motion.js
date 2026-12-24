@@ -38,16 +38,18 @@
     aura.className = "aura";
     document.body.prepend(aura);
     let ax = innerWidth / 2, ay = innerHeight / 2, tx = ax, ty = ay;
+    let cursorFrame=0;
     addEventListener("pointermove", (e) => {
+      if(!cursorFrame)cursorFrame=requestAnimationFrame(loop);
       tx = e.clientX; ty = e.clientY;
       root.classList.add("has-pointer");
     }, { passive: true });
-    (function loop() {
+    function loop() {
       ax += (tx - ax) * 0.12; ay += (ty - ay) * 0.12;
       aura.style.setProperty("--ax", ax + "px");
       aura.style.setProperty("--ay", ay + "px");
-      requestAnimationFrame(loop);
-    })();
+      cursorFrame=Math.abs(tx-ax)+Math.abs(ty-ay)>.1 ? requestAnimationFrame(loop) : 0;
+    }
   }
 
   /* ---------- Word-by-word headings ---------- */

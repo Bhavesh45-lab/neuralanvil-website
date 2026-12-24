@@ -5,6 +5,7 @@ date: 2026-11-10 09:00:00 +0530
 category: RAG
 tags: [RAG, retrieval, embeddings, evaluation]
 cover: /assets/img/blog/designing-a-rag-strategy.webp
+cover_png: /assets/img/blog/designing-a-rag-strategy.png
 og_image: /assets/img/blog/designing-a-rag-strategy.png
 ---
 

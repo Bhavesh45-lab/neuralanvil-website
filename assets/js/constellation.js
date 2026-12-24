@@ -115,21 +115,28 @@
     let g, W, H, vis = false, raf = 0;
     const isFooter = sec.classList.contains("site-footer");
     function layout() {
-      const DPR = Math.min(window.devicePixelRatio || 1, 2);
+      if(!vis)return;
       W = sec.clientWidth; H = sec.clientHeight;
-      cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      if(!W||!H)return;
+      const scale=Math.min(devicePixelRatio||1,3,Math.sqrt(4200000/(W*H)),8192/W,8192/H);
+      cv.width=Math.round(W*scale); cv.height=Math.round(H*scale);
+      ctx.setTransform(cv.width/W,0,0,cv.height/H,0,0);
       g = build(W, H, { seed: 101 + idx * 977, conDensity: isFooter ? 260000 : 170000, dustDensity: isFooter ? 9000 : 6000 });
       paint(performance.now());
     }
     // quieter toward the left text column, a little brighter toward the right edge
     const fade = (x, y) => .45 + .55 * Math.min(1, Math.max(0, (x / W - .25) / .5));
-    function paint(t) { ctx.clearRect(0, 0, W, H); draw(ctx, g, t, { opacity: isFooter ? .5 : .75, fade }); }
+    function paint(t) { if(!g)return; ctx.clearRect(0, 0, W, H); draw(ctx, g, t, { opacity: isFooter ? .5 : .75, fade }); }
     function loop(t) { paint(t); if (vis && !reduce) raf = requestAnimationFrame(loop); }
-    layout();
     new ResizeObserver(() => layout()).observe(sec);
     new IntersectionObserver(e => {
       vis = e[0].isIntersecting; cancelAnimationFrame(raf);
-      if (vis && !reduce) raf = requestAnimationFrame(loop);
+      if(vis){
+        layout();
+        if(!reduce)raf=requestAnimationFrame(loop);
+      }else{
+        cv.width=cv.height=1; g=null;
+      }
     }).observe(sec);
   });
 })();

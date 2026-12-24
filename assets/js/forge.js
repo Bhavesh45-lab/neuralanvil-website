@@ -12,20 +12,25 @@
   const earth = new Image();
   let earthReady = false;
   if (canvas.dataset.earth) {
-    earth.onload = () => { earthReady = true; };
+    earth.onload = () => { earthReady = true; redraw(); };
     earth.src = canvas.dataset.earth;
   }
 
-  let W, H, DPR, planet, emC, sky = null, reach = [], stars = [], lights = [], nodes = [], streams = [], ripples = [], lastRipple = 0, lightSpan = 0.4, visible = true;
+  let W, H, planet, emC, sky = null, reach = [], stars = [], streams = [], ripples = [], lastRipple = 0, lightSpan = 0.4, visible = true;
   let mx = 0, my = 0, px = 0, py = 0;
 
   const rand = (a, b) => a + Math.random() * (b - a);
 
   function layout() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+
     W = canvas.clientWidth; H = canvas.clientHeight; lastW = W;
-    canvas.width = W * DPR; canvas.height = H * DPR;
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if(!W || !H)return;
+    // Supersample small displays, but cap the full-screen buffer at roughly 4K.
+    lastDensity = devicePixelRatio || 1;
+    const scale = Math.min(3, Math.max(1.25,lastDensity), Math.sqrt(8400000/(W*H)),8192/W,8192/H);
+    canvas.width = Math.round(W*scale); canvas.height = Math.round(H*scale);
+    ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
+    ctx.imageSmoothingQuality = "high";
 
     // Anchor the horizon just under the emblem
     let ex = W * 0.72, ey = H * 0.66;
@@ -49,22 +54,7 @@
       x: rand(0, W), y: rand(0, H * 0.9), r: rand(0.3, 1.2), a: rand(0.2, 0.8), t: rand(0, 6.28),
     }));
 
-    // City lights: clustered points stored in polar form so they can drift with the planet's spin
-    lights = [];
-    const span = wide ? 0.42 : 0.34;
-    for (let c = 0; c < 34; c++) {
-      const ang = -Math.PI / 2 + rand(-span, span);
-      const depth = Math.pow(Math.random(), 1.8) * 0.12;
-      const n = Math.round(rand(10, 60));
-      for (let i = 0; i < n; i++) {
-        lights.push({
-          a: ang + rand(-0.025, 0.025),
-          d: Math.max(0.003, depth + rand(-0.012, 0.012)),
-          r: rand(0.4, 1.4), warm: Math.random() < 0.75, al: rand(0.4, 1), t: rand(0, 6.28),
-        });
-      }
-    }
-    lightSpan = span;
+    lightSpan = wide ? 0.42 : 0.34;
     streams = []; ripples = []; lastRipple = 0;
 
     // Constellation field across the sky (shared with the dark sections)
@@ -96,8 +86,12 @@
       g.addColorStop(0, `rgba(40,150,255,${b.a * flick})`);
       g.addColorStop(1, "rgba(40,150,255,0)");
       ctx.fillStyle = g;
-      ctx.filter = "blur(24px)";
-      ctx.fillRect(-b.w / 2, 0, b.w, H * 1.4);
+      // A feathered beam avoids a full-size filter pass on every frame.
+      for (let j=0;j<8;j++) {
+        ctx.globalAlpha=.125;
+        const width=b.w*(.45+j*.17);
+        ctx.fillRect(-width/2,0,width,H*1.4);
+      }
       ctx.restore();
     }
     ctx.restore();
@@ -179,7 +173,7 @@
     }
 
     // Data streams: light rising from the surface into the emblem's base node
-    if (!reduce && streams.length < 18 && Math.random() < 0.12) {
+    if (!reduce && streams.length < 18 && Math.random() < 1 - Math.pow(.88,step)) {
       const side = Math.random() < 0.5 ? -1 : 1;
       const a = -Math.PI / 2 + side * rand(0.04, lightSpan * 0.9);
       const rr = R * (1 - rand(0.003, 0.05));
@@ -187,7 +181,7 @@
     }
     for (let i = streams.length - 1; i >= 0; i--) {
       const st = streams[i];
-      st.k += st.v;
+      st.k += st.v * step;
       if (st.k >= 1) { streams.splice(i, 1); continue; }
       const e = st.k * st.k * (3 - 2 * st.k);
       const cx1 = st.sx + (tx - ox - st.sx) * 0.5, cy1 = planet.top - Math.abs(tx - ox - st.sx) * 0.18;
@@ -289,9 +283,17 @@
     ctx.restore();
   }
 
+  let frameId=0, last=0, step=1, lastDensity=0;
+  function redraw(){
+    if(visible && W && H && !frameId && !document.hidden)frameId=requestAnimationFrame(frame);
+  }
   function frame(t) {
-    if (!W || !H || !visible) { if (!reduce) requestAnimationFrame(frame); return; }
-    px += (mx - px) * 0.05; py += (my - py) * 0.05;
+    frameId=0;
+    if (!W || !H || !visible || document.hidden)return;
+    step=last?Math.min(3,(t-last)*.06):1;
+    last=t;
+    const ease=1-Math.pow(.95,step);
+    if(!reduce){px += (mx-px)*ease; py += (my-py)*ease;}
     ctx.clearRect(0, 0, W, H);
 
     for (const s of stars) {
@@ -303,27 +305,33 @@
     network(t);
     drawPlanet(t);
     sun(t);
-    if (!reduce) requestAnimationFrame(frame);
+    if (!reduce) redraw();
   }
 
   window.addEventListener("pointermove", (e) => {
     mx = (e.clientX / innerWidth) * 2 - 1;
     my = (e.clientY / innerHeight) * 2 - 1;
   });
-  // Phones fire resize when the address bar shows or hides while scrolling.
-  // Only rebuild when the width changes (rotation, window resize) so the Earth stays put.
-  let rt, lastW = 0;
-  window.addEventListener("resize", () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { if (canvas.clientWidth !== lastW || Math.abs(canvas.clientHeight - H) > 2) layout(); }, 150);
-  });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(canvas);
+  let lastW=0;
+  function resize(){
+    if(canvas.clientWidth!==lastW || canvas.clientHeight!==H || lastDensity!==(devicePixelRatio||1)){
+      layout(); redraw();
+    }
   }
-
-  // Wait for the emblem to load so the horizon lines up under it
-  const start = () => { layout(); requestAnimationFrame(frame); setTimeout(layout, 2400); };
-  if (emblem && !emblem.complete) emblem.addEventListener("load", () => setTimeout(start, 50), { once: true });
-  else setTimeout(start, 50);
+  function start(){
+    layout(); redraw();
+    new ResizeObserver(resize).observe(canvas);
+    window.addEventListener("resize",resize);
+    document.addEventListener("visibilitychange",redraw);
+    new IntersectionObserver(([entry])=>{
+      visible=entry.isIntersecting;
+      if(visible)redraw();
+    }).observe(canvas);
+    // Re-anchor once the actual display font has settled, including in reduced motion.
+    document.fonts.ready.then(()=>{layout();redraw();});
+  }
+  if(emblem&&!emblem.complete){
+    emblem.addEventListener("load",start,{once:true});
+    emblem.addEventListener("error",start,{once:true});
+  }else start();
 })();

@@ -5,6 +5,7 @@ date: 2026-11-16 09:00:00 +0530
 category: LLMs
 tags: [LLMs, sampling, temperature, agents]
 cover: /assets/img/blog/temperature-top-k-top-p.webp
+cover_png: /assets/img/blog/temperature-top-k-top-p.png
 og_image: /assets/img/blog/temperature-top-k-top-p.png
 math: true
 ---

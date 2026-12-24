@@ -5,6 +5,7 @@ date: 2026-11-12 09:00:00 +0530
 category: Agents
 tags: [agents, multi-agent, orchestration, tool use]
 cover: /assets/img/blog/how-multi-agent-systems-work.webp
+cover_png: /assets/img/blog/how-multi-agent-systems-work.png
 og_image: /assets/img/blog/how-multi-agent-systems-work.png
 math: true
 ---

@@ -5,6 +5,7 @@ date: 2026-11-18 09:00:00 +0530
 category: RAG
 tags: [RAG, retrieval, GraphRAG, agents]
 cover: /assets/img/blog/ten-rag-strategies.webp
+cover_png: /assets/img/blog/ten-rag-strategies.png
 og_image: /assets/img/blog/ten-rag-strategies.png
 ---
 

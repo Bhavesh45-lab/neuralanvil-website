@@ -50,7 +50,7 @@ function onboarding(){
   const wanted=new URLSearchParams(location.search).get("path");
   if(Object.hasOwn(paths,wanted))p.goal=wanted;
   const options=(arr,sel)=>arr.map(v=>`<option ${v===sel?"selected":""}>${esc(v)}</option>`).join("");
-  return head("Personal study plan",s.profile?"Adjust your plan":"What would you like to build?")+`
+  return head("Academy / Courses",s.profile?"Adjust your plan":"My Learning")+`
   <div class="grid"><form id="setup" class="card">
   <label>First name or nickname<input name="name" maxlength="40" placeholder="Learner" value="${esc(p.name)}"></label>
   <label>Learning path<select name="goal">${options(Object.keys(paths),p.goal)}</select></label>
@@ -59,7 +59,7 @@ function onboarding(){
   <label>Minutes per study day<select name="minutes">${options([15,30,45,60,90,120],p.minutes)}</select></label>
   <label>Target date (optional)<input type="date" name="date" value="${esc(p.date)}"></label>
   <button>${s.profile?"Update my plan":"Create my plan"} →</button></form>
-  <aside><section class="feature"><small>Your path</small><h2 id="preview"></h2><p id="pathlist"></p></section>
+  <aside><section class="feature">${artwork}<small>Your path</small><h2 id="preview"></h2><p id="pathlist"></p></section>
   <section class="card"><h3>Learn at your pace</h3><p>Each short lesson includes a check. Every module ends with a project. Miss a day? Remaining work moves to your next study day.</p>
   ${user?"Your plan syncs with your account.":"Guest progress stays in this browser. "+go("account","Account options")}</section></aside></div>`;
 }
@@ -81,21 +81,65 @@ function agenda(limit){
   rows.slice(0,limit).map(r=>`<div class="day"><strong>${r.date===dateKey(new Date())?"Today":dateLabel(r.date)}</strong>
   <div>${r.items.map(b=>go(target(b),b.name+(b.stage?" · "+b.stage:"")+" · "+b.minutes+" min","row")).join("")}</div></div>`).join("");
 }
+const icons={
+  catalog:"M4 4h16v16H4z M8 9h8M8 13h8M8 17h4",
+  dashboard:"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  roadmap:"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15m6-12v15",
+  schedule:"M4 5h16v16H4z M4 10h16 M8 3v4m8-4v4 M8 14h2m4 0h2m-8 3h2",
+  extended:"M5 3h15v18H5z M9 3v18 M3 7h3m-3 5h3m-3 5h3 M12 8h5",
+  checks:"M9 5H5v16h14V5h-4 M9 3h6v4H9z M9 14l2 2 5-5",
+  projects:"M3 5h7l2 3h9v12H3z M3 11h18",
+  library:"M6 3h12v18l-6-4-6 4z",
+  mentor:"M11 3q0 8 8 9-8 1-8 9-1-8-9-9 8-1 9-9z M19 2v6m-3-3h6",
+  community:"M3 4h18v13H10l-5 4v-4H3z M7 9h10m-10 4h6",
+  certificates:"M18 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0 M8 14l-1 8 5-3 5 3-1-8",
+  setup:"M3 7h7m4 0h7M3 17h3m4 0h11 M14 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0",
+  account:"M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0",
+  clock:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l4 2",
+  arrow:"M5 12h14m-6-6 6 6-6 6",lesson:"M4 4h6l2 2 2-2h6v15h-6l-2 2-2-2H4z M12 6v15",
+  theme:"M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 3v18 M15 5v14m3-11v8",
+  lab:"M8 3h8m-6 0v7L3 21h18l-7-11V3 M7 15h10"
+};
+function icon(id){
+  return `<svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="${icons[id]||icons.account}"/></svg>`;
+}
+const artwork='<canvas class="orbit" aria-hidden="true"></canvas>';
+function upcoming(rows){
+  return rows.slice(0,4).map(({date,items})=>{
+    const d=new Date(date+"T12:00");
+    const day=date===dateKey(new Date())?"Today":d.toLocaleDateString("en",{weekday:"short"});
+    return `<div class="session"><time datetime="${date}"><b>${day}</b>${d.toLocaleDateString("en",{month:"short",day:"numeric"})}</time>
+    <div>${items.map(item=>`<a href="#${target(item)}">${icon(item.project?"projects":"lesson")}
+    <span>${esc(item.name)}${item.stage?" · "+item.stage:""}</span><em>${item.minutes} min</em>${icon("arrow")}</a>`).join("")}</div></div>`;
+  }).join("");
+}
 function dashboard(){
-  const list=blocks(s),n=list.filter(b=>complete(s,b)).length,pct=Math.round(n/list.length*100),b=recommendation(s);
-  const checks=Object.values(s.attempts),tries=checks.reduce((n,a)=>n+a.count,0);
-  return head(s.profile.goal,"Welcome"+(s.profile.name?", "+s.profile.name:""))+`
-  <div class="grid"><div><section class="feature">
-  <small>${b?esc(unit(b.unit).title)+" · "+b.minutes+" min":"Path complete"}</small>
-  <h2>${b?b.name:"You finished your study plan"}</h2>
-  <p>${b?b.why:"Revisit your projects and choose a new path."}</p>
-  ${b?go(target(b),s.resume===b.id?"Resume →":b.project?"Start project →":"Study now →","primary"):go("projects","My portfolio","primary")}
-  </section><section class="card"><div class="line"><h2>Upcoming sessions</h2>${go("schedule","Full plan →")}</div>${agenda(4)}</section></div>
-  <aside><section class="card"><small>Path progress</small><div class="ring" style="--progress:${pct}%"><b>${pct}%</b></div>
-  <p>${n} of ${list.length} activities complete</p>${go("roadmap","Explore roadmap →")}
-  <hr><h3>Practice history</h3><p>${tries} attempts · ${checks.reduce((n,a)=>n+a.correct,0)} correct</p>${go("checks","Review checks")}</section>
-  ${b?`<section class="card"><small>Next deliverable</small><h3>${unit(b.unit).project}</h3><p>${unit(b.unit).brief}</p>${go("project/"+b.unit,"See brief →")}</section>`:""}
-  ${s.profile.level!=="Beginner"?go("placement","Try placement checks →"):""}</aside></div>`;
+  const list=blocks(s),finished=list.filter(b=>complete(s,b)),n=finished.length,pct=Math.round(n/list.length*100);
+  const b=recommendation(s),m=b&&unit(b.unit),rows=schedule(s);
+  const checks=list.map(i=>s.attempts[i.id]).filter(Boolean),tries=checks.reduce((n,a)=>n+a.count,0);
+  const correct=checks.reduce((n,a)=>n+a.correct,0);
+  const title=s.profile.name?(n?"Welcome back, ":"Welcome, ")+s.profile.name:"My Learning";
+  const projects=finished.filter(x=>x.project).length;
+  const moduleNo=b?String(route(s).indexOf(m)+1).padStart(2,"0"):"";
+  return `<div class="dash-title"><div><small>${esc(s.profile.goal)}</small><h1>${esc(title)}</h1></div>
+    <span>${icon("schedule")}${new Date().toLocaleDateString("en",{weekday:"long",day:"numeric",month:"short"})}</span></div>
+  <div class="overview">
+    <section class="spotlight">${artwork}<div>
+    <small>${b?"Module "+moduleNo+"　/　"+m.title:"Path complete"}</small>
+    <h2>${b?b.name:"You finished your study plan"}</h2>
+    <p>${b?esc(b.why):"Revisit your projects and choose a new path."}</p>
+    <div class="launch">${b?go(target(b),s.resume===b.id?"Resume →":b.project?"Start project →":"Study now →","primary"):go("projects","My portfolio","primary")}
+    ${b?`<span>${icon("clock")}${b.minutes-(b.project?(s.milestones[b.id]||0)*15:0)} min</span>`:""}</div></div></section>
+    <section class="panel progress-card"><div class="section-title"><h2>Path progress</h2>${go("roadmap","Roadmap →")}</div>
+    <div class="progress-data"><div class="ring" style="--progress:${pct}%"><b>${pct}%</b></div><div>
+    <p><b>${n-projects}</b> / ${list.length-route(s).length} lessons</p><p><b>${projects}</b> / ${route(s).length} projects</p></div></div>
+    <a href="#checks" class="accuracy">${icon("checks")}<span>Quiz accuracy</span><b>${tries?Math.round(correct/tries*100)+"%":"No attempts"}</b></a></section>
+    <section class="panel sessions"><div class="section-title"><h2>Upcoming sessions</h2>${go("schedule","Full plan →")}</div>
+    ${rows.length?upcoming(rows):"<p>All activities complete.</p>"}</section>
+    <aside>${b?`<section class="panel project-card"><div class="section-title"><small>${icon("projects")} Next project</small></div><h2>${m.project}</h2><p>${m.brief}</p>${go("project/"+m.id,"View project →")}</section>`:""}
+    <a href="${publicLink("lab/")}" class="panel quick">${icon("lab")} Explore the Lab ${icon("arrow")}</a>
+    ${s.profile.level!=="Beginner"?go("placement","Try placement checks →","panel quick"):""}</aside>
+  </div>`;
 }
 function roadmap(){
   const next=recommendation(s);
@@ -214,15 +258,23 @@ function certificates(){
 }
 function render(){
   const [page,id]=location.hash.slice(1).split("/");
-  const menu=[["Study","dashboard","Dashboard"],["","roadmap","Roadmap"],["","schedule","Study plan"],["","extended","Weekly guide"],["","checks","Assessments"],["","projects","Projects"],["Tools","library","Notes & saved"],["","mentor","Study guide"],["","community","Community"],["","certificates","Certificates"],["Settings","setup","Edit plan"],["","account","Account"]];
+  const menu=[["Courses","dashboard","My Learning"],["","catalog","Course catalog"],["","roadmap","Roadmap"],["","schedule","Study plan"],["","extended","Weekly guide"],["","checks","Assessments"],["","projects","Projects"],["Tools","library","Notes & saved"],["","mentor","Study guide"],["","community","Community"],["","certificates","Certificates"],["Settings","setup","Edit plan"],["","account","Account"]];
   if(teacher)menu.push(["","instructor","Instructor"]);
-  const view=(!s.profile&&!["account","community","instructor","lesson"].includes(page))?"setup":page||"dashboard";
+  const view=(!s.profile&&!["account","community","instructor","lesson","catalog","extended","project"].includes(page))?"setup":page||"dashboard";
   document.querySelector("#home").href=publicLink("");
-  document.querySelector("#account").innerHTML=`<span>${user?"Signed in":"Guest"}</span>${go("account",user?"Account":db?"Sign in":"Local profile")}`;
-  nav.innerHTML='<button class="menu-toggle" type="button" aria-expanded="false">Learning menu ▾</button>'+menu.map(([group,path,name])=>(group?`<small>${group}</small>`:"")+`<a href="#${path}" ${view===path?'aria-current="page"':""}>${name}</a>`).join("");
-  if(!s.profile&&!teacher)nav.innerHTML=go("setup","Build my plan")+"　"+go("lesson/start-1","Try a lesson")+"　"+go("account","Account");
+  document.querySelectorAll("[data-site]").forEach(a=>a.href=publicLink(a.dataset.site));
+  document.querySelector("#site-home").href=publicLink("");
+  document.querySelector("#lab-home").href=publicLink("lab/");
+  document.querySelector("#academy-home").href=publicLink("education/");
+  document.querySelector("#institute-home").href=publicLink("institute/");
+  document.body.dataset.view=view;
+  document.body.classList.toggle("new-user",!s.profile&&!teacher);
+  document.querySelector("#account").innerHTML=`<button type="button" data-action="theme" aria-label="Switch theme">${icon("theme")}</button><span>${user?"Signed in":"Guest"}</span>${go("account",user?"Account":db?"Sign in":"Local profile")}`;
+  nav.innerHTML='<button class="menu-toggle" type="button" aria-expanded="false">Learning menu ▾</button>'+menu.map(([group,path,name])=>(group?`<small>${group}</small>`:"")+`<a href="#${path}" ${view===path?'aria-current="page"':""}>${icon(path)}${name}</a>`).join("");
+  if(!s.profile&&!teacher)nav.innerHTML=go("setup","My Learning")+go("catalog","Course catalog")+go("lesson/start-1","Try a lesson");
   const pages={
     setup:onboarding,dashboard,roadmap,account,extended,
+    catalog:()=>head("Academy / Courses","Course catalog")+`<p>Explore 16 modules. ${go("extended","45-week guide")} · ${link("learn/","Long-form lessons")}</p>`+catalog.map(m=>`<details class="card"><summary>${m.title}</summary><p>${m.brief}</p>${m.lessons.map(activity).join("")}${notebook(m)}</details>`).join(""),
     schedule:()=>head("Automatically rescheduled","Study plan")+go("setup","Change availability")+" · "+go("extended","45-week engineering guide")+`<section class="card">${agenda()}</section>`,
     lesson:()=>lesson(id)?study(lesson(id)):roadmap(),project:()=>unit(id)?project(unit(id)):roadmap(),
     projects:()=>head("Portfolio","Projects")+route(s).map(m=>`<section class="card"><small>${s.projects[m.id]?"Recorded":s.drafts[m.id]?"Draft":"Project"}</small><h2>${go("project/"+m.id,m.project)}</h2><p>${m.brief}</p></section>`).join(""),
@@ -233,7 +285,7 @@ function render(){
   };
   main.innerHTML=(Object.hasOwn(pages,view)?pages[view]:s.profile?dashboard:onboarding)();
   document.title=main.querySelector("h1").textContent+" · Neural Anvil";
-  preview();angle();main.focus({preventScroll:true});window.scrollTo(0,0);
+  Orbit.mount(main.querySelector(".orbit"));preview();angle();main.focus({preventScroll:true});window.scrollTo(0,0);
 }
 
 async function refresh(){
@@ -247,7 +299,7 @@ async function refresh(){
   if(teacher)stats=result(await db.rpc("academy_stats"));
 }
 async function init(){
-  if(localStorage.getItem("academy-theme")==="dark")document.documentElement.classList.add("dark");
+  document.documentElement.classList.toggle("dark",localStorage.getItem("academy-theme")!=="light");
   if(cfg.url&&cfg.publishableKey){
     const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
     db=createClient(cfg.url,cfg.publishableKey,{auth:{flowType:"pkce"}});

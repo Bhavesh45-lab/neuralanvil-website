@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Neural Anvil</title>
+  <title>About the Institute | Neural Anvil</title>
   <meta name="description" content="Neural Anvil is an independent AI institute from India: an Academy that teaches how AI works, a Lab where you can try it, and an Engineering practice that builds it.">
   <meta name="theme-color" content="#000000">
   <link rel="canonical" href="https://neuralanvilai.com/institute/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Neural Anvil">
-  <meta property="og:title" content="About | Neural Anvil">
+  <meta property="og:title" content="About the Institute | Neural Anvil">
   <meta property="og:description" content="Neural Anvil is an independent AI institute from India: an Academy that teaches how AI works, a Lab where you can try it, and an Engineering practice that builds it.">
   <meta property="og:url" content="https://neuralanvilai.com/institute/">
   <meta property="og:image" content="https://neuralanvilai.com/assets/img/brand/og-image.jpg">
@@ -20,6 +20,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script src="../assets/js/main.js" defer></script>
+  <link rel="stylesheet" href="../app/discover.css">
+  <script src="../app/course.js" defer></script>
+  <script src="../app/discover.js" defer></script>
   <script src="../assets/js/motion.js" defer></script>
   <script src="../assets/js/constellation.js" defer></script>
   <script src="../assets/js/analytics.js" defer></script>
@@ -32,7 +35,9 @@
         <img class="brand-mark" src="../assets/img/brand/mark.png" alt="" width="40" height="36">
         <img class="brand-word" src="../assets/img/brand/wordmark.png" alt="Neural Anvil" width="190" height="16">
       </a>
-      <ul class="nav-links"><li><a href="../app/">My learning</a></li><li class="has-menu"><a href="../education/" aria-haspopup="true" aria-expanded="false">Academy <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="menu"><a href="../education/videos/"><b>Videos</b><span>Watch our YouTube lessons right here</span></a><a href="../learn/"><b>Courses</b><span>Structured tracks from first principles</span></a><a href="../blog/"><b>Blog</b><span>Deep dives on RAG, agents and LLMs</span></a><a href="../insights/"><b>Insights</b><span>Explainers and the AI glossary</span></a></div></li><li><a href="../lab/">Lab</a></li><li><a href="../about/">For teams</a></li><li><a href="../institute/">About</a></li></ul>
+      <ul class="nav-links"><li><a href="../">Home</a></li>
+        <li class="has-menu"><a href="../education/" aria-haspopup="true" aria-expanded="false">Academy <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="menu"><a href="../education/videos/"><b>Videos</b><span>Watch our latest lessons</span></a><a href="../app/"><b>Courses</b><span>My Learning, study plans and projects</span></a><a href="../blog/"><b>Blog</b><span>Engineering articles and case studies</span></a><a href="../insights/"><b>Insights</b><span>Visual explainers and the AI glossary</span></a></div></li>
+        <li><a href="../lab/">Lab</a></li><li><a href="../institute/">About</a></li></ul>
       <div class="nav-cta">
         <a class="btn btn-line btn-sm" href="../contact/">Contact <span aria-hidden="true">→</span></a>
         <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -40,38 +45,35 @@
     </nav>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="glow"></div>
       <div class="wrap">
-        <span class="eyebrow">About Neural Anvil</span>
-        <h1>An anvil is where raw material becomes a tool.</h1>
-        <p class="lede">Neural Anvil is an independent AI institute from India. We <b>teach</b> how AI works, let you <b>try</b> it, and <b>build</b> it. It began as an education channel explaining AI from the mathematics up, and that is still the heart of it.</p>
+        <span class="eyebrow">About Neural Anvil Institute</span>
+        <h1>AI engineering <span class="grad">for teams.</span></h1>
+        <p class="lede">We help teams test an AI use case, build a working pilot and learn how to run it. Our public Academy shares the methods behind that work.</p>
+        <div class="actions"><a class="btn btn-white" href="#capabilities">Explore capabilities ↓</a><a class="link-plain" href="../contact/">Discuss a project →</a></div>
       </div>
     </section>
-
-    <section class="section tone-light">
-      <div class="wrap split">
-        <div>
-          <h2>Our mission.</h2>
-          <p class="lede" style="margin-top:1.4rem">Make advanced AI practical, trustworthy and understood: for the companies that deploy it and the people who will build the next generation of it.</p>
-          <p class="mute">We believe the people who explain AI best tend to build it best, because clarity about how a model works is what makes a system reliable. So everything here starts with understanding, and ends with something you can run and measure.</p>
-        </div>
-        <img src="../assets/img/brand/mark.png" alt="The Neural Anvil mark: a neural network held inside silver orbital rings" width="525" height="470">
-      </div>
-    </section>
-
-    <section class="section tone-dark" aria-labelledby="parts-title">
+    <section class="section tone-light" id="model">
       <div class="wrap">
-        <div class="sec-head">
-          <h2 id="parts-title">One institute, three parts.</h2>
-          <p class="lede">Each part feeds the others: what we build becomes lessons, and what we teach keeps the engineering honest.</p>
+        <div class="sec-head"><h2>Our business model.</h2><p class="lede">Anyone can study in the Academy for free. For organizations, we scope engineering pilots and team workshops around a specific problem.</p></div>
+        <div class="cols cols-3">
+          <a class="col" href="../education/"><span class="num">01 · Academy</span><h3>Open learning</h3><p>Follow a study plan, practise in the Lab and build a portfolio at your own pace.</p></a>
+          <a class="col" href="../about/#models-title"><span class="num">02 · Engineering</span><h3>Pilot projects</h3><p>Agree on a use case, a baseline and a success measure. Test a working prototype before deciding whether to deploy it.</p></a>
+          <a class="col" href="../education/#corporate"><span class="num">03 · Training</span><h3>Team workshops</h3><p>Bring a workflow from your team. Work through the design, build a small example and take away an evaluation plan.</p></a>
         </div>
+      </div>
+    </section>
+    <section class="section tone-dark" id="capabilities">
+      <div class="wrap">
+        <div class="sec-head"><h2>What we build.</h2><p class="lede">Explore examples in the Lab, then see the engineering behind each system.</p></div>
         <div class="principles principles-3">
-          <a class="principle" href="../education/"><h3>Academy</h3><p>Free lessons, videos and articles on the mathematics and engineering of modern AI, for anyone who wants to understand it properly.</p></a>
-          <a class="principle" href="../lab/"><h3>Lab</h3><p>Live demos and an agent playground that run real models in your browser, so you can see how AI systems behave and where they fail.</p></a>
-          <a class="principle" href="../about/"><h3>Engineering</h3><p>Reference builds and a small number of pilot collaborations: RAG assistants, agents and document AI, measured before they ship.</p></a>
+          <a class="principle" href="../lab/#rag"><h3>Knowledge assistants</h3><p>Retrieve relevant passages, cite the evidence and flag questions that documents cannot answer.</p></a>
+          <a class="principle" href="../lab/playground/"><h3>Agents and automation</h3><p>Connect tools, trace decisions and add review steps for actions that require approval.</p></a>
+          <a class="principle" href="../lab/#vision"><h3>Industrial AI</h3><p>Inspect products, extract invoice fields and forecast demand using measurable quality checks.</p></a>
         </div>
+        <div class="actions"><a class="btn btn-white" href="../about/#services">Engineering services →</a><a class="link-plain" href="../about/#refs-title">Reference builds →</a></div>
       </div>
     </section>
     <section class="section tone-light" id="who" aria-labelledby="who-title">
@@ -79,7 +81,7 @@
         <div>
           <h2 id="who-title">Who's behind it.</h2>
           <p class="lede" style="margin-top:1.4rem">Neural Anvil is run by a practising machine-learning engineer who builds production AI systems for a living.</p>
-          <p class="mute">It started as a way to explain how AI really works, from the mathematics up, and grew into a place to experiment in the open and to build. Every lesson, demo and article here is written by hand and checked against real numbers. Neural Anvil is an independent initiative based in India.</p>
+          <p class="mute">It started as a way to explain how AI really works, from the mathematics up, and grew into a place to experiment in the open and to build. Neural Anvil is an independent initiative based in India.</p>
         </div>
         <div>
           <h3 style="font-size:1.05rem;margin-bottom:.8rem">Judge the work, not the size</h3>
@@ -117,32 +119,23 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div class="foot-top">
-        <a class="brand" href="../"><img class="brand-mark" src="../assets/img/brand/mark.png" alt="" width="40" height="36"><img class="brand-word" src="../assets/img/brand/wordmark.png" alt="Neural Anvil" width="190" height="16"></a>
-        <nav class="foot-nav" aria-label="Footer">
-          <a href="../education/">Academy</a>
-          <a href="../lab/">Lab</a>
-          <a href="../about/">For teams</a>
-          <a href="../institute/">About</a>
-          <a href="../education/videos/">Videos</a>
-          <a href="../learn/">Courses</a>
-          <a href="../blog/">Blog</a>
-          <a href="../insights/">Insights</a>
-          <a href="../contact/">Contact</a>
-          <a href="../privacy/">Privacy</a>
-        </nav>
+      <div class="institute-directory">
+        <div class="directory-identity">
+          <a class="brand" href="../"><img class="brand-mark" src="../assets/img/brand/mark.png" alt="" width="40" height="36"><img class="brand-word" src="../assets/img/brand/wordmark.png" alt="Neural Anvil" width="190" height="16"></a>
+          <p>Independent AI education and engineering.<br>Based in India, open to learners everywhere.</p>
+          <a href="mailto:hello@neuralanvilai.com">hello@neuralanvilai.com</a>
+        </div>
+        <nav class="directory-links" aria-label="Footer"><div><strong>Academy</strong><a href="../education/">Overview</a><a href="../app/">Courses</a><a href="../education/videos/">Videos</a><a href="../blog/">Blog</a><a href="../insights/">Insights</a></div><div><strong>Explore</strong><a href="../lab/">AI Lab</a><a href="../lab/playground/">Agent Playground</a><a href="../insights/#glossary">AI glossary</a><a href="../app/#extended">Weekly guide</a></div><div><strong>Institute</strong><a href="../institute/">About us</a><a href="../about/#services">Engineering</a><a href="../education/#corporate">Workshops</a><a href="../contact/">Contact</a></div></nav>
       </div>
-      <div class="foot-mid">
-        <div><span class="foot-k">Enquiries</span><a href="mailto:hello@neuralanvilai.com">hello@neuralanvilai.com</a></div>
-        <div><span class="foot-k">Based in</span><span>India</span></div>
+      <div class="directory-end">
+        <span>© <span id="year">2026</span> Neural Anvil</span>
+        <a href="../privacy/">Privacy</a>
+        <span class="campus-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>India <time data-india>UTC+5:30</time></span>
         <div class="socials">
           <a href="https://www.youtube.com/@NeuralAnvil" target="_blank" rel="noopener" aria-label="Neural Anvil on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.8 15.1V8.9L15.5 12l-5.7 3.1Z"/></svg></a>
           <a href="https://www.instagram.com/neuralanvil" target="_blank" rel="noopener" aria-label="Neural Anvil on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
         </div>
-      </div>
-      <div class="foot-base">
-        <span>© <span id="year">2026</span> Neural Anvil. Forging the future of intelligence.</span>
-        <span>An independent initiative based in India · <a href="../privacy/">Privacy</a></span>
+        <a class="to-start" href="#main">Back to top <span aria-hidden="true">↑</span></a>
       </div>
     </div>
   </footer>

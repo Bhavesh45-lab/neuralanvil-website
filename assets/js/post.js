@@ -62,6 +62,19 @@
     t.parentNode.insertBefore(w, t); w.appendChild(t);
   });
 
+  const citation = prose.querySelector("[data-copy-reference]");
+  if (citation) citation.addEventListener("click", async () => {
+    const reference = prose.querySelector("[data-reference]");
+    try {
+      await navigator.clipboard.writeText(reference.textContent.trim());
+      citation.textContent = "Citation copied";
+    } catch {
+      window.getSelection().selectAllChildren(reference);
+      citation.textContent = "Citation selected for copying";
+    }
+    setTimeout(() => citation.textContent = "Copy citation", 2200);
+  });
+
   // Copy page link
   const cl = document.querySelector("[data-copy-link]");
   if (cl) cl.addEventListener("click", async () => {

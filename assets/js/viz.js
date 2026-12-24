@@ -168,7 +168,13 @@
   function setup(cv) {
     const type = cv.dataset.viz; if (!SCENES[type]) return;
     const it = { cv, type, p: palette(cv), s: {}, on: false, t0: performance.now() - Math.random() * 3000 };
-    const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); it.w = cv.clientWidth; it.h = cv.clientHeight; cv.width = it.w * dpr; cv.height = it.h * dpr; it.c = cv.getContext("2d"); it.c.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const size = () => {
+      const w=it.w=cv.clientWidth, h=it.h=cv.clientHeight;
+      const dpr=Math.min(3,Math.max(1.5,devicePixelRatio||1),Math.sqrt(2200000/(w*h)));
+      cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr);
+      it.c=cv.getContext("2d");
+      if(w&&h)it.c.setTransform(cv.width/w,0,0,cv.height/h,0,0);
+    };
     it.size = size; size(); items.push(it);
     render(it, reduce ? 2.4 : 0);
   }
@@ -184,6 +190,11 @@
   let running = false;
   function init() {
     document.querySelectorAll("canvas.viz").forEach(setup);
+    let rt;
+    addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt=setTimeout(()=>items.forEach(it=>{it.size();render(it,reduce?2.4:undefined);}),120);
+    });
     if (reduce) return;
     const io = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
       const it = items.find((x) => x.cv === e.target); if (!it) return;
@@ -192,7 +203,7 @@
     }), { rootMargin: "60px" }) : null;
     items.forEach((it) => (io ? io.observe(it.cv) : (it.on = true)));
     if (!io) { running = true; requestAnimationFrame(loop); }
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => items.forEach((it) => { it.size(); render(it, reduce ? 2.4 : undefined); }), 120); });
+
   }
   if (document.readyState === "loading") addEventListener("DOMContentLoaded", init); else init();
 })();

@@ -5,6 +5,7 @@ date: 2026-11-14 09:00:00 +0530
 category: Prompting
 tags: [prompting, system prompts, LLMs, evaluation]
 cover: /assets/img/blog/writing-system-prompts.webp
+cover_png: /assets/img/blog/writing-system-prompts.png
 og_image: /assets/img/blog/writing-system-prompts.png
 ---
 

@@ -21,12 +21,13 @@
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
     // Sharp canvas sized to its CSS box
     fit(canvas, ratio) {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
+      
       const w = canvas.clientWidth || canvas.parentElement.clientWidth;
       const h = ratio ? w / ratio : (canvas.clientHeight || w);
+      const dpr=Math.min(3,Math.max(1.25,devicePixelRatio||1),Math.sqrt(3500000/(w*h)));
       canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
       const ctx = canvas.getContext("2d");
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if(w&&h)ctx.setTransform(canvas.width/w, 0, 0, canvas.height/h, 0, 0);
       return { ctx, w, h };
     },
     esc: (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])),

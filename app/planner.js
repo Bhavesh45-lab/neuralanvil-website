@@ -19,7 +19,7 @@ function recommendation(s){
   const resume=pending.find(b=>b.id===s.resume && b.unit===first.unit);
   const review=pending.find(b=>b.unit===first.unit && s.attempts[b.id]?.misses);
   const next=review || resume || first;
-  const why=review?"Review the example and retry the check you missed.":resume?"Finish the activity you started.":next.project?"Put your three checks to work in a project.":"Practise this skill for your next project, “"+unit(next.unit).project+"”.";
+  const why=review?"Review the example and retry the check you missed.":resume?"Finish the activity you started.":next.project?"Apply what you learned and submit your work.":lesson(next.id).task;
   return {...next,why};
 }
 // Pack 15-minute exercises and project milestones into the next available days.

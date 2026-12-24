@@ -18,7 +18,7 @@ layout: default
   </header>
 
   {% if page.cover %}
-  <div class="post-cover-wrap"><div class="wrap"><img class="post-cover" src="{{ page.cover }}" alt="" width="1600" height="900"></div></div>
+  <div class="post-cover-wrap"><div class="wrap"><img class="post-cover" src="{{ page.cover }}" {% if page.cover_png %}srcset="{{ page.cover }} 1x, {{ page.cover_png }} 2x"{% endif %} decoding="async" alt="" width="1600" height="900"></div></div>
   {% endif %}
 
   <div class="tone-light post-body">
@@ -30,6 +30,11 @@ layout: default
       <div class="prose" data-prose>
         {{ content }}
 
+        <details class="reference-note">
+          <summary>Cite this article</summary>
+          <p data-reference>{{ page.author | default: "Neural Anvil" | escape }} ({{ page.date | date: "%-d %B %Y" }}). <cite>{{ page.title | escape }}</cite>. <a href="{{ page.url | absolute_url }}">{{ page.url | absolute_url }}</a></p>
+          <button type="button" data-copy-reference aria-live="polite">Copy citation</button>
+        </details>
         <footer class="post-foot">
           {% if page.tags %}<div class="post-tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
           <div class="post-share">

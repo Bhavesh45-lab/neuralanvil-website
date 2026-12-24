@@ -1,6 +1,9 @@
-document.querySelector("#academy-paths").innerHTML=Object.entries(paths).map(([name,ids])=>{
-  const modules=ids.split(" ").map(id=>catalog.find(m=>m.id===id));
-  return `<a class="track" href="../app/${location.protocol==="file:"?"index.html":""}?path=${encodeURIComponent(name)}#setup"><h3>${name}</h3>
-    <span>${modules.length*3} lessons · ${modules.length} projects</span>
-    <p>${modules.slice(0,3).map(m=>m.title).join(" · ")} … ${modules.at(-1).title}</p><strong>Plan this path →</strong></a>`;
-}).join("");
+// The open course sequence: every module in teaching order, each linking straight to its first lesson.
+(()=>{
+  const app="../app/"+(location.protocol==="file:"?"index.html":"");
+  const esc=v=>String(v).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.querySelector("#academy-paths").innerHTML=catalog.map((m,i)=>`<a class="track" href="${app}#lesson/${m.lessons[0].id}">
+    <header><h3>${String(i+1).padStart(2,"0")} · ${esc(m.title)}</h3><span class="lvl">3 lessons · project</span></header>
+    <ol>${m.lessons.map(l=>`<li>${esc(l.name)}</li>`).join("")}</ol>
+    <strong>Start module →</strong></a>`).join("");
+})();

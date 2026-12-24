@@ -297,29 +297,33 @@ function study(l){
   }
   const toc=`<div class="toc" aria-label="Lesson sections">${parts.map(([h,t],n)=>`<button type="button" data-jump="${h}" class="${done[h]?"done":""}"><span>${done[h]?"✓":n+1}</span>${t}</button>`).join("")}</div>`;
   const goals=l.goals?`<h3>By the end of this lesson you can</h3><ul class="goals">${l.goals.map(g=>`<li>${g}</li>`).join("")}</ul>`:"";
-  const meta=`Module ${pad2(mi+1)} · ${m.title} · Lesson ${i+1} of ${m.lessons.length} · ${l.minutes} min`;
   const opening=art ? `
     <section id="problem" class="illustrated-brief">
-      <div class="lesson-intro">
-        <div><small>${meta}</small><h1>${esc(l.name)}</h1>
-          <h2 class="ask">${ask}</h2><p>${l.lab.title}</p>
-        </div>
-        <img src="${art.src}" width="1280" height="1280" fetchpriority="high" alt="${art.alt}">
-      </div>
       <details class="brief-details">
         <summary>Lesson overview and goals</summary>
-        ${seqNav(l.id,"top")}
         <div class="brief-text"><div><small>Real-world problem</small><p class="summary">${l.body}</p></div>
           <div>${goals}</div>
         </div>
         <div class="lab-head"><small>Visual intuition · Hands-on experiment</small><p>${l.lab.intro}</p></div>
       </details>
-      ${toc}
-    </section>` : head(meta,l.name)+seqNav(l.id,"top")+`
-  <section class="card lead" id="problem"><small>Real-world problem</small>${ask?`<h2 class="ask">${ask}</h2>`:""}<p class="summary">${l.body}</p>
-  ${goals}
-  ${toc}</section>`;
-  return opening+`
+    </section>` : `
+  <section class="card lead" id="problem"><small>Real-world problem</small><p class="summary">${l.body}</p>
+  ${goals}</section>`;
+  // Blog-style page: dark title banner, then a sticky left column and a light reading column.
+  const hero=`<header class="lesson-hero"><div class="lh-in"><div class="lh-text">
+    <a class="lh-back" href="#courses">All courses</a>
+    <span class="lh-eyebrow">Module ${pad2(mi+1)} · ${esc(m.title)}</span>
+    <h1>${esc(l.name)}</h1>
+    ${ask?`<p class="lh-lede">${ask}</p>`:""}
+    <div class="lh-meta"><span>Lesson ${i+1} of ${m.lessons.length}</span><span>${l.minutes} min</span>${art&&l.lab?.title?`<span>${l.lab.title}</span>`:""}</div>
+  </div>${art?`<img class="lh-art" src="${art.src}" width="1280" height="1280" fetchpriority="high" alt="${art.alt}">`:""}</div></header>`;
+  const side=`<aside class="lesson-side" aria-label="Lesson navigation">
+    <small>In this module</small>
+    <ol class="ls-mod">${m.lessons.map((x,k)=>`<li><a href="#lesson/${x.id}"${x.id===l.id?' aria-current="page"':""} class="${complete(s,x)?"done":""}">${esc(x.name)}</a></li>`).join("")}<li><a href="#project/${m.id}">◇ ${esc(m.project)}</a></li></ol>
+    <small>On this page</small>
+    ${toc}
+  </aside>`;
+  return hero+side+opening+`
   ${LabKit.view(l,!!art)}
   <div class="grid lesson"><article>
   ${theory?`<section class="card reading" id="theory"><small>Theory and mathematics</small>${theory}</section>`:""}
@@ -334,10 +338,10 @@ function study(l){
   <label>Practice and notes<textarea id="note" maxlength="6000" placeholder="Write your reasoning, code or observations…">${esc(s.notes[l.id])}</textarea></label>
   ${button("note","Save notes")} ${button("bookmark",s.saved.includes(l.id)?"Remove bookmark":"Bookmark")}</section>
   <div id="quiz">${check(l)}</div>
-  ${seqNav(l.id,"bottom")}
-  </article><aside><section class="card"><small>In this module</small>${m.lessons.map(activity).join("")}${go("project/"+m.id,"◇ "+m.project,"row")}</section>
   ${l.terms?`<section class="card terms"><small>Key terms</small><dl>${l.terms.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl></section>`:""}
-  <section class="card"><h3>Study support</h3>${go("mentor/"+l.id,"Study guide","row")}${go("community/"+l.id,"Ask a question","row")}${link("insights/","Glossary")}</section></aside></div>`;
+  <section class="card support"><small>Study support</small><div class="support-links">${go("mentor/"+l.id,"Study guide","row")}${go("community/"+l.id,"Ask a question","row")}${link("insights/","Glossary")}</div></section>
+  ${seqNav(l.id,"bottom")}
+  </article></div>`;
 }
 function project(m){
   const review=reviews.find(r=>r.owner===user?.id&&r.module===m.id);

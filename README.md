@@ -5,7 +5,7 @@ Official website for **Neural Anvil**, an AI engineering and education institute
 
 Design principle: dark cinematic sections alternate with clean white editorial sections.
 
-Static site: plain HTML, CSS and JavaScript. No build step and no dependencies, so it runs on GitHub Pages, Netlify, Vercel or any web host.
+The public website uses Jekyll for generated posts and lessons. The study planner under app/ runs directly in the browser. See _review/UPLOAD.md in the working folder for the manual release and optional account configuration.
 
 ## Folder structure
 

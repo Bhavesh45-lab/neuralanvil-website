@@ -34,15 +34,15 @@
     ["Demand forecasting","forecast","time series predictions"]
   ];
   const entries=[
-    ["Academy","Courses and My Learning","app/","dashboard study plan progress"],
-    ["Courses","Course catalog","app/#catalog","modules syllabus"],
+    ["Academy","Courses: all 16 modules in sequence","app/","courses lessons modules sequence progress"],
+    ["Courses","Start Module 01","app/#lesson/start-1","modules syllabus first lesson"],
     ["Lab","Agent Playground","lab/playground/","tools agent"],
     ["Library","AI glossary","insights/#glossary","insights definitions terms"],
     ["Institute","Workshops for teams","education/#corporate","training business"],
     ["Academy","Videos","education/videos/","youtube"],
     ["Academy","Blog","blog/","articles research"],
     ["Courses","45-week engineering guide","app/#extended","notebooks python"],
-    ["Academy","Explore learning paths","education/#tracks","education"],
+    ["Academy","The course sequence","education/#tracks","education modules sequence"],
     ["Institute","About Neural Anvil","institute/","business model team"],
     ["Institute","Engineering services","about/#services","capabilities pilots"],
     ["Institute","Contact us","contact/","enquiries email"],
@@ -53,7 +53,7 @@
       ["Project",m.project,"app/#project/"+m.id,m.title+" "+m.brief]
     ])
   ];
-  const counts={paths:Object.keys(paths).length,lessons:catalog.reduce((n,m)=>n+m.lessons.length,0),projects:catalog.length,labs:labs.length};
+  const counts={modules:catalog.length,paths:Object.keys(paths).length,lessons:catalog.reduce((n,m)=>n+m.lessons.length,0),projects:catalog.length,labs:labs.length};
   for(const el of document.querySelectorAll(".academy-index [data-count]"))el.textContent=counts[el.dataset.count];
   function url(path){
     const app=path.startsWith("app/");

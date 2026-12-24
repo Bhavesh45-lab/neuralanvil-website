@@ -1,10 +1,11 @@
 const lessons=catalog.flatMap(m=>m.lessons);
 const unit=id=>catalog.find(m=>m.id===id);
 const lesson=id=>lessons.find(l=>l.id===id);
-const fresh=()=>({profile:null,done:{},attempts:{},notes:{},saved:[],drafts:{},projects:{},resume:"",minutes:{},milestones:{}});
+const fresh=()=>({profile:null,done:{},attempts:{},notes:{},saved:[],drafts:{},projects:{},resume:"",minutes:{},milestones:{},explored:{}});
 const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
-function route(s){
-  return paths[s.profile?.goal || "AI engineering"].split(" ").map(unit);
+// The course is one open sequence: every module, in teaching order.
+function route(){
+  return catalog;
 }
 function blocks(s){
   return route(s).flatMap(m=>[...m.lessons,{id:m.id,unit:m.id,name:m.project,project:true,minutes:60}]);

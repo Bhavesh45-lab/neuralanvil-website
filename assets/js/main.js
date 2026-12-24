@@ -16,6 +16,19 @@
     });
   }
 
+  // Optional separate Academy origin. Retain path choices and lesson anchors.
+  const academyHost = "";
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const url=new URL(a.href,location.href);
+      if(!/\/app\/(?:index\.html)?$/.test(url.pathname) || url.origin!==location.origin)return;
+      if(academyHost) a.href=academyHost+url.search+url.hash;
+      else if(location.protocol==="file:"&&url.pathname.endsWith("/")){
+        url.pathname+="index.html";a.href=url.href;
+      }
+    });
+  });
+
   // Header turns solid after scrolling
   const header = document.querySelector(".site-header");
   const onScroll = () => header && header.classList.toggle("is-solid", window.scrollY > 24);

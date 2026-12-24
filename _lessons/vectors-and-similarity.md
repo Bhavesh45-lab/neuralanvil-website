@@ -2,6 +2,7 @@
 title: "Vectors, dot products and similarity"
 track: maths
 order: 1
+practice: vectors-2
 summary: "The one idea behind embeddings, semantic search and attention: measuring how alike two lists of numbers are."
 duration: 12 min lesson
 ---

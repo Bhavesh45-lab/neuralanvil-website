@@ -1,0 +1,82 @@
+*{box-sizing:border-box}
+:root{--paper:#f6f7f9;--panel:white;--ink:#0a1426;--muted:#536580;--line:#dce4ef;--blue:#0a5bd8;--tint:#eaf2ff;color-scheme:light}
+:root.dark{--paper:#01040b;--panel:#0a1426;--ink:#f1f6ff;--muted:#b5c7df;--line:#283f5c;--blue:#85c7ff;--tint:#1d385b;color-scheme:dark}
+body{margin:0;font:16px/1.55 Manrope,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+header,#home,.line,#account,.days{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#01040b;padding:16px 4%;color:white;border-bottom:1px solid #2c415d}
+header a,#home{color:white}
+#home{font-weight:650;font-size:21px;letter-spacing:-.7px}
+#home small{border-left:1px solid #4a617d;padding-left:14px;color:#8bc6ff}
+#home img{width:39px}
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);max-width:1600px;margin:auto}
+nav{padding:40px 16px;background:var(--panel);border-right:1px solid var(--line);min-height:calc(100vh - 75px)}
+nav a{display:block;padding:10px 14px;margin:3px 0;border-radius:10px;color:var(--muted);font-weight:550}
+nav a[aria-current],nav a:hover,.option:has(input:checked){background:var(--tint);color:var(--blue)}
+nav small{display:block;margin:26px 14px 10px}
+nav small:first-child{margin-top:4px}
+main{padding:40px clamp(22px,4vw,72px) 80px;max-width:1350px;width:100%;margin:auto;margin-top:0;outline:none;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:24px}
+.grid>*{min-width:0}
+h1,h2,h3{line-height:1.2;letter-spacing:-.04em;margin:.32em 0 .6em}
+h1{font-size:clamp(32px,3.6vw,52px);font-weight:650}
+h2{font-size:25px}
+h3{font-size:20px}
+p{color:var(--muted);margin:10px 0 20px}
+small{font-size:11px;line-height:1.6;text-transform:uppercase;letter-spacing:1.7px;font-weight:700;color:var(--muted)}
+a{color:var(--blue);text-decoration:none;font-weight:600}
+a:hover{text-decoration:underline}
+.card,.feature{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,2vw,30px);margin-bottom:22px;box-shadow:0 4px 15px #01040b04}
+.feature{color:white;background:radial-gradient(ellipse at 100% 10%,#083362,transparent 62%),linear-gradient(120deg,#01040b,#0a1426);position:relative;overflow:hidden;isolation:isolate;padding:clamp(24px,3vw,42px)}
+.feature:before{content:"";position:absolute;right:-150px;bottom:-200px;width:420px;height:440px;background:repeating-radial-gradient(ellipse at center,transparent 0 15px,#1fa8ff33 16px,transparent 17px);transform:skew(-20deg);z-index:-1}
+.feature small{color:#8ddeff}.feature p{color:#dbeaff;max-width:40ch}.feature h2{font-size:clamp(26px,3vw,39px);max-width:20ch}
+button,.primary,.secondary{background:#0a5bd8;color:white;border:none;padding:12px 19px;border-radius:10px;font:600 15px/1.45 Manrope,"Segoe UI",Arial,sans-serif;display:inline-block;cursor:pointer;margin:4px 0}
+button:hover,.primary:hover{filter:brightness(1.09)}
+.secondary,.feature .primary{background:var(--tint);color:var(--blue)}
+.feature .primary{background:#f3fcff;color:#092e5a}
+header button{padding:7px 12px}
+label,legend{display:block;font-weight:600}
+label,fieldset{margin:0 0 18px}
+input,textarea,select{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);padding:11px;border-radius:9px;width:100%;margin-top:6px;min-width:0}
+textarea{min-height:130px;resize:vertical;display:block;font-weight:400}
+input[type=checkbox],input[type=radio]{width:17px;height:17px;accent-color:#135ed9;margin:0 7px 0 0;vertical-align:middle}
+fieldset{border:none;padding:0;min-width:0}
+.days{margin-top:10px;justify-content:flex-start}
+.days label{font-size:14px;margin:0}
+.option{border:1px solid var(--line);padding:12px;cursor:pointer;border-radius:9px;margin:12px 0}
+.row{display:block;border-top:1px solid var(--line);padding:13px 0;font-size:15px}
+.done{color:#108167}.dark .done{color:#73e2b9}
+.day{display:grid;grid-template-columns:125px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.day strong{margin-top:6px}.day .row{border:none;padding:5px}
+.ring{background:conic-gradient(#1fa8ff var(--progress),var(--line) 0);border-radius:50%;width:134px;height:134px;margin:18px auto;padding:11px}
+.ring b{display:grid;place-items:center;height:100%;border-radius:50%;background:var(--panel);font-size:30px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+summary{cursor:pointer;font-weight:650;font-size:18px}
+.reading p{font-size:18px;line-height:1.75}
+.reading a{margin-right:12px}
+figure{margin:10px auto;max-width:360px}
+#status:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:15px 22px;background:#05234b;color:white;box-shadow:0 6px 20px #001a3440;border-radius:12px;z-index:4;width:max-content;max-width:95%}
+.skip{position:absolute;top:-100px}.skip:focus{top:0;background:white}
+:focus-visible{outline:3px solid #209af4;outline-offset:3px}
+@media(max-width:1040px){
+.shell{display:block}nav{display:flex;min-height:0;overflow:auto;padding:6px;gap:4px}nav a{white-space:nowrap;font-size:14px}nav small{display:none}
+}
+@media(max-width:760px){
+.grid{display:block}main{padding:22px 15px 60px}.day{display:block}header{padding:10px 14px}#home small,#account span{display:none}#home{font-size:17px;gap:6px}#home img{width:31px}#account{font-size:14px;gap:8px}.line{gap:4px;margin-bottom:12px}.line h2{margin:0}.day .row{padding:8px 0}
+}
+@media print{header,nav,button,.skip,#status{display:none}.shell{display:block}.card{break-inside:avoid}}
+
+.menu-toggle{display:none}
+@media(max-width:1040px){
+ nav{flex-wrap:wrap;gap:0;align-items:center}
+ .menu-toggle{display:block;margin:0;background:var(--tint);color:var(--blue)}
+ .menu-toggle[aria-expanded=false]~a:not([aria-current]){display:none}
+ .menu-toggle[aria-expanded=true]~a{width:100%}
+}
+
+h1,h2,h3,#home{font-family:Sora,"Segoe UI",sans-serif;font-weight:600}
+#account a{color:#f4f7fb;border:1px solid #d4af6a99;padding:6px 13px;border-radius:6px}
+.feature small{color:#8ad3ff}
+.feature:before{background:radial-gradient(circle at center,#1fa8ff2e,transparent 53%),repeating-radial-gradient(ellipse at center,transparent 0 19px,#1fa8ff35 20px,transparent 21px)}
+.feature .primary{background:white;color:#040a17}
+
+main:focus-visible{outline:none}

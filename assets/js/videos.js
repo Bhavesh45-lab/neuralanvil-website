@@ -3,7 +3,7 @@
      appears in it the moment it is published (no site change needed).
    - The thumbnail list comes from assets/data/youtube.json, refreshed every
      hour by the GitHub "Sync YouTube videos" workflow.
-   Click a video to watch it here. Double-click to open it on YouTube. */
+   Click a video to watch it here. */
 (() => {
   const CHANNEL = "UChFVNyFah39gclok8yCbX1w";
   const UPLOADS = "UU" + CHANNEL.slice(2);
@@ -45,19 +45,14 @@
     const el = document.createElement("button");
     el.type = "button"; el.className = "yt-card"; el.dataset.id = v.id;
     el.setAttribute("aria-label", `Play ${v.title}`);
-    el.title = "Click to play here · double-click to open on YouTube";
+    el.title = "Play video";
     el.innerHTML = `<span class="yt-thumb"><img loading="lazy" src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt=""><span class="yt-play" aria-hidden="true"></span>${v.short ? '<span class="yt-badge">Short</span>' : ""}</span>
       <span class="yt-text"><span class="yt-name">${esc(v.title)}</span><span class="yt-date">${fmt(v.published)}</span></span>`;
-    // single click plays here; double click opens YouTube (wait briefly to tell them apart)
-    let tm;
     el.addEventListener("click", () => {
-      clearTimeout(tm);
-      tm = setTimeout(() => {
-        if (watchPage) { location.href = `${watchPage}?v=${v.id}`; return; }
-        play(v); player && player.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 260);
+      if (watchPage) { location.href = `${watchPage}?v=${v.id}`; return; }
+      play(v);
+      player?.scrollIntoView({block:"center"});
     });
-    el.addEventListener("dblclick", () => { clearTimeout(tm); window.open(watchUrl(v.id), "_blank", "noopener"); });
     return el;
   }
 

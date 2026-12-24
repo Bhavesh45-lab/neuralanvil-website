@@ -14,7 +14,7 @@ layout: default
       <div class="post-meta">
         <span>Lesson {{ page.order }} of {{ lessons.size }}</span>
         {% if page.duration %}<span>{{ page.duration }}</span>{% endif %}
-        <span data-readtime></span>
+        {% unless page.duration %}<span data-readtime></span>{% endunless %}
       </div>
     </div>
   </header>
@@ -33,6 +33,7 @@ layout: default
       </aside>
       <div class="prose" data-prose>
         {{ content }}
+        {% if page.practice %}<a class="btn btn-arc" href="/app/#lesson/{{ page.practice }}">Practise and save progress →</a>{% endif %}
 
         {% assign prev = nil %}{% assign next = nil %}{% assign found = false %}
         {% for l in lessons %}

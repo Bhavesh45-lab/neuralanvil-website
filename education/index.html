@@ -33,7 +33,7 @@
         <img class="brand-mark" src="../assets/img/brand/mark.png" alt="" width="40" height="36">
         <img class="brand-word" src="../assets/img/brand/wordmark.png" alt="Neural Anvil" width="190" height="16">
       </a>
-      <ul class="nav-links"><li class="has-menu"><a href="../education/" aria-haspopup="true" aria-expanded="false">Academy <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="menu"><a href="../education/videos/"><b>Videos</b><span>Watch our YouTube lessons right here</span></a><a href="../learn/"><b>Courses</b><span>Structured tracks from first principles</span></a><a href="../blog/"><b>Blog</b><span>Deep dives on RAG, agents and LLMs</span></a><a href="../insights/"><b>Insights</b><span>Explainers and the AI glossary</span></a></div></li><li><a href="../lab/">Lab</a></li><li><a href="../about/">Engineering</a></li><li><a href="../institute/">About</a></li></ul>
+      <ul class="nav-links"><li><a href="../app/">My learning</a></li><li class="has-menu"><a href="../education/" aria-haspopup="true" aria-expanded="false">Academy <svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a><div class="menu"><a href="../education/videos/"><b>Videos</b><span>Watch our YouTube lessons right here</span></a><a href="../learn/"><b>Courses</b><span>Structured tracks from first principles</span></a><a href="../blog/"><b>Blog</b><span>Deep dives on RAG, agents and LLMs</span></a><a href="../insights/"><b>Insights</b><span>Explainers and the AI glossary</span></a></div></li><li><a href="../lab/">Lab</a></li><li><a href="../about/">For teams</a></li><li><a href="../institute/">About</a></li></ul>
       <div class="nav-cta">
         <a class="btn btn-line btn-sm" href="../contact/">Contact <span aria-hidden="true">→</span></a>
         <button class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -48,7 +48,7 @@
       <div class="wrap">
         <span class="eyebrow">Education</span>
         <h1>Learn AI the way <span class="grad">engineers build it.</span></h1>
-        <p class="lede">Start from the mathematics, understand each architecture, then ship real systems. Watch, take a course, or read, whichever way you learn best.</p>
+        <p class="lede">Choose one of five study paths. Set your schedule, practise in the Lab and save your progress as you go.</p><div class="actions"><a class="btn btn-white" href="../app/">My learning →</a> <a class="link-plain" href="../app/#lesson/start-1">Try a lesson</a></div>
       </div>
     </section>
 
@@ -73,7 +73,7 @@
           <div class="row-main row-split">
             <div>
               <h2 id="lv-title" class="headline">New on the channel.</h2>
-              <p class="sub">Fresh uploads appear here automatically. Click to watch, double-click to open on YouTube.</p>
+              <p class="sub">Fresh uploads appear here automatically. Select a video to watch.</p>
             </div>
             <a class="btn btn-line" href="videos/">All videos <span aria-hidden="true">→</span></a>
           </div>
@@ -90,32 +90,12 @@
     <section class="section tone-light" id="tracks" aria-labelledby="tracks-title">
       <div class="wrap">
         <div class="sec-head">
-          <h2 id="tracks-title">Learning tracks.</h2>
-          <p class="lede">Four tracks that build on each other. Lessons are published as they are finished; tracks marked “In production” are being written now.</p>
-          <p style="margin-top:1.4rem"><a class="btn btn-arc" href="../learn/">Start the courses <span aria-hidden="true">→</span></a></p>
+          <h2 id="tracks-title">Choose your path.</h2>
+          <p class="lede">The full program includes 48 short lessons and 16 project briefs. Pick a shorter path to focus on one goal.</p>
         </div>
-        <div class="tracks">
-          <article class="track">
-            <header><h3>Mathematics of AI</h3><span class="lvl">Foundation · 1 lesson live</span></header>
-            <p>The handful of ideas every model is built from, explained visually.</p>
-            <ol><li>Vectors, matrices and linear transformations</li><li>Derivatives, gradients and the chain rule</li><li>Probability, distributions and Bayes</li><li>Optimisation and gradient descent</li></ol>
-          </article>
-          <article class="track">
-            <header><h3>Neural networks &amp; deep learning</h3><span class="lvl">Core · In production</span></header>
-            <p>Build a network from scratch, then understand the architectures that followed.</p>
-            <ol><li>Perceptrons, activations and backpropagation</li><li>CNNs for vision</li><li>RNNs, LSTMs and sequence models</li><li>Regularisation, normalisation and training at scale</li></ol>
-          </article>
-          <article class="track">
-            <header><h3>LLMs &amp; transformers</h3><span class="lvl">Advanced · 1 lesson live</span></header>
-            <p>How large language models read, attend, predict and get adapted to new tasks.</p>
-            <ol><li>Tokenization and embeddings</li><li>Self-attention and the transformer block</li><li>Pre-training, fine-tuning and LoRA</li><li>Alignment, prompting and evaluation</li></ol>
-          </article>
-          <article class="track">
-            <header><h3>Applied AI engineering</h3><span class="lvl">Professional · In production</span></header>
-            <p>Turn models into products that are reliable, measurable and affordable.</p>
-            <ol><li>RAG pipelines and vector databases</li><li>Agents, tools and function calling</li><li>Evals, guardrails and monitoring</li><li>Deployment, MLOps and cost control</li></ol>
-          </article>
-        </div>
+        <div class="tracks" id="academy-paths"></div>
+        <script src="../app/course.js" defer></script>
+        <script src="../assets/js/path-list.js" defer></script>
       </div>
     </section>
     <section class="section tone-dark" id="corporate" aria-labelledby="corp-title">
@@ -160,7 +140,7 @@
         <nav class="foot-nav" aria-label="Footer">
           <a href="../education/">Academy</a>
           <a href="../lab/">Lab</a>
-          <a href="../about/">Engineering</a>
+          <a href="../about/">For teams</a>
           <a href="../institute/">About</a>
           <a href="../education/videos/">Videos</a>
           <a href="../learn/">Courses</a>

@@ -2,6 +2,7 @@
 title: "Attention from scratch"
 track: llms
 order: 1
+practice: language-2
 summary: "How a transformer lets every word decide which other words matter, built up from dot products in four small steps."
 duration: 15 min lesson
 scripts: [attention-demo.js]
